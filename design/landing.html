@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Skylark College landing page design</title>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1d3fb5;--deep:#0e2169;--ink:#111a3a;--soft:#4c5675;--tint:#edf1fc;--rule:#c5cfec}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;background:#fff;color:var(--ink);font:400 18px/1.6 "Public Sans",sans-serif;overflow-x:hidden}
+h1,h2,h3,.name,.num{font-family:"Frank Ruhl Libre",serif;font-weight:500;line-height:1.1}
+h1{font-size:92px;line-height:1;letter-spacing:-1.5px}h2{font-size:52px;letter-spacing:-.5px}h3{font-size:27px}
+ul,ol{list-style:none;padding:0}
+section{padding:104px 96px}
+.soft{color:var(--soft)}
+header{height:100px;padding:0 96px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:14px}.brand svg{width:44px;height:52px}.name{font-size:27px}
+nav{display:flex;gap:32px;font-size:16px;font-weight:500}
+.btn{display:inline-block;padding:16px 28px;background:var(--blue);color:#fff;font-weight:600;font-size:17px;border-radius:3px;border:1.5px solid var(--blue)}
+.btn.s{padding:11px 20px;font-size:16px}
+.hero{background:var(--blue);color:#fff;padding:76px 0 0;height:900px;position:relative;overflow:hidden}
+.hero .t{padding:0 96px;display:grid;grid-template-columns:1.55fr 1fr;gap:70px;align-items:end}
+.hero p{font-size:20px;color:#dde5ff;margin-bottom:28px}
+.hero .btn{background:#fff;color:var(--blue);border-color:#fff}.hero .btn.o{background:none;color:#fff;margin-left:10px}
+.hero>svg{position:absolute;left:0;bottom:0;width:1440px;height:540px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);padding:0 96px;background:var(--deep);color:#fff}
+.facts div{padding:30px 0;display:flex;align-items:center;gap:20px;font-size:18px}.facts .num{font-size:58px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about p{margin-top:22px}.about dl{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.about dt{font:500 23px "Frank Ruhl Libre";color:var(--blue);margin-bottom:6px}.about dd{margin:0;font-size:17px}
+.pic{background:#b9c7f0;color:var(--deep);display:flex;align-items:flex-end;padding:20px 24px;font-size:16px}
+.why{background:var(--tint);display:grid;grid-template-columns:1fr 2fr;gap:70px}
+.why ul{display:grid;grid-template-columns:1fr 1fr;gap:44px 56px}.why li{border-top:2px solid var(--blue);padding-top:20px}.why p{margin-top:8px;color:var(--soft)}
+.acad .top{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end}
+.acad .grid{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;margin-top:52px;border:1px solid var(--rule)}
+.acad .grid>div{padding:34px 32px 42px}.acad .grid>div+div{border-left:1px solid var(--rule)}
+.acad small{font-size:16px;color:var(--soft)}.acad li{padding:9px 0;border-top:1px solid var(--rule);font-size:17px}.acad ul{margin-top:22px}
+.acad .j{background:var(--blue);color:#fff}.acad .j small{color:#dde5ff}.acad .j li{border-color:#5c78d3}
+.life{padding-top:0}.pics{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:270px 270px;gap:16px;margin-top:40px}.pics :first-child{grid-row:span 2}
+.news{padding-top:0}.news ul{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:40px}
+.news li{border-top:2px solid var(--ink);padding-top:20px}.news .num{font-size:46px;color:var(--blue);margin-bottom:12px}.news p{margin-top:8px;color:var(--soft)}
+.join{background:var(--tint)}.join ol{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:44px}
+.join .num{width:54px;height:54px;border-radius:50%;background:var(--blue);color:#fff;font-size:26px;display:grid;place-items:center;margin-bottom:20px}.join p{margin-top:8px;color:var(--soft)}
+.faq{display:grid;grid-template-columns:1fr 2fr;gap:70px}.faq dl div{padding:22px 0;border-bottom:1px solid var(--rule)}.faq dl div:first-child{padding-top:6px}
+.faq dt{font-weight:600;font-size:19px;display:flex;justify-content:space-between}.faq dt span{color:var(--blue);font-size:24px;line-height:1}.faq dd{margin:8px 80px 0 0;color:var(--soft)}
+.visit{background:var(--blue);color:#fff;display:grid;grid-template-columns:1fr 520px;gap:90px;align-items:center}
+.visit p{font-size:20px;margin-top:20px;color:#dde5ff;max-width:480px}
+.form{background:#fff;color:var(--ink);padding:36px;display:grid;gap:16px;border-radius:3px}
+.f{font-size:15px;font-weight:600}.f i{display:block;font-style:normal;font-weight:400;color:#5d6785;border:1px solid #8b97bd;border-radius:3px;padding:11px 14px;margin-top:5px;font-size:16px}
+footer{background:var(--deep);color:#dde5ff;padding:64px 96px 34px;font-size:16px;line-height:2}
+footer .g{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:50px}footer strong{font:500 20px "Frank Ruhl Libre";color:#fff}footer .end{margin-top:40px;padding-top:18px;border-top:1px solid #3a4f9c}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><symbol id="crest" viewBox="0 0 44 52"><path fill="#1d3fb5" d="M2 2H42V28C42 40 33 47 22 51 11 47 2 40 2 28Z"/><path fill="#fff" d="M7 25c6-1 9-3 12-7 2-4 6-6 10-5l5 2-5 2c0 7-4 12-11 13l-7 4 2-5c-3 0-5-2-6-4Z"/><path stroke="#fff" stroke-width="2" fill="none" d="M11 38c4-2 8-1 11 1 3-2 7-3 11-1"/></symbol></svg>
+<header><div class="brand"><svg><use href="#crest"/></svg><span class="name">Skylark College</span></div><nav><span>About</span><span>Academics</span><span>Admissions</span><span>Gallery</span><span>News</span><span>Contact</span></nav><span class="btn s">Book a visit</span></header>
+<div class="hero"><div class="t"><h1>Building bright futures together</h1><div><p>Skylark College is a co-educational secondary school offering quality education from JSS1 to SS3 in a safe, supportive environment.</p><span class="btn">Book a visit</span><span class="btn o">Contact us</span></div></div>
+<svg id="campus" viewBox="0 0 1440 540" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"></svg></div>
+<div class="facts"><div><span class="num">6</span>classes, JSS1 to SS3</div><div><span class="num">3</span>senior departments</div><div><span class="num">3</span>terms a year</div></div>
+<section class="about"><div class="pic" style="height:500px">Photo: students outside the main building</div><div><h2>Welcome to Skylark College</h2><p>We provide a well-rounded education that prepares students for WAEC, NECO, university and life after school. Our students are taught to think clearly, work hard and treat others with respect.</p><dl><div><dt>Our mission</dt><dd>To give every student the knowledge, skills and character to succeed.</dd></div><div><dt>Our vision</dt><dd>To be a leading school for academic excellence and good character.</dd></div></dl></div></section>
+<section class="why"><h2>Why choose Skylark</h2><ul><li><h3>Qualified teachers</h3><p>Experienced subject teachers who support students in and out of class.</p></li><li><h3>Practical learning</h3><p>Science and computer labs where students learn by doing.</p></li><li><h3>Safe environment</h3><p>A secure school compound, with staff on duty throughout the day.</p></li><li><h3>Sports and clubs</h3><p>Football, athletics, debate, drama, coding and more.</p></li></ul></section>
+<section class="acad"><div class="top"><h2>Our academics</h2><p class="soft">Students build a strong foundation in junior school, then choose a department in SS1.</p></div><div class="grid"><div class="j"><h3>Junior secondary</h3><small>JSS1 to JSS3</small><ul><li>English Language</li><li>Mathematics</li><li>Basic Science</li><li>Digital Skills</li><li>Social Studies</li></ul></div><div><h3>Science</h3><small>SS1 to SS3</small><ul><li>Physics</li><li>Chemistry</li><li>Biology</li><li>Further Mathematics</li></ul></div><div><h3>Commercial</h3><small>SS1 to SS3</small><ul><li>Accounting</li><li>Commerce</li><li>Economics</li><li>Marketing</li></ul></div><div><h3>Arts</h3><small>SS1 to SS3</small><ul><li>Literature</li><li>Government</li><li>History</li><li>Visual Arts</li></ul></div></div></section>
+<section class="life"><h2>Life at Skylark</h2><div class="pics"><div class="pic">Photo: inter-house sports</div><div class="pic" style="background:#d3dcf6">Photo: science practical</div><div class="pic" style="background:#9fb2ea">Photo: cultural day</div></div></section>
+<section class="news"><h2>News and events</h2><ul><li><div class="num">23 Jan</div><h3>Open day for parents</h3><p>Tour the school, meet our teachers and ask questions.</p></li><li><div class="num">13 Feb</div><h3>Inter-house sports</h3><p>Families are welcome to come and support their house.</p></li><li><div class="num">20 Mar</div><h3>JSS1 entrance examination</h3><p>For new students joining us next school year.</p></li></ul></section>
+<section class="join"><h2>How to join us</h2><ol><li><div class="num">1</div><h3>Book a visit</h3><p>Come and see the school and speak with our admissions team.</p></li><li><div class="num">2</div><h3>Collect the form</h3><p>Pick up an admission form from the school office and return it completed.</p></li><li><div class="num">3</div><h3>Take the entrance exam</h3><p>Successful students receive an admission letter from the school.</p></li></ol></section>
+<section class="faq"><h2>Frequently asked questions</h2><dl><div><dt>Which classes can my child join?<span>&minus;</span></dt><dd>We admit students into JSS1 and SS1. Other classes depend on available space.</dd></div><div><dt>What are the school hours?<span>+</span></dt></div><div><dt>Do you offer boarding?<span>+</span></dt></div><div><dt>How do I find out about school fees?<span>+</span></dt></div></dl></section>
+<section class="visit"><div><h2>Book a school visit</h2><p>Choose a day that suits you. Our admissions team will call you to confirm your visit.</p></div><div class="form"><div class="f">Full name<i>Your name</i></div><div class="f">Phone number<i>080...</i></div><div class="f">Preferred date<i>Choose a date</i></div><span class="btn" style="text-align:center">Book a visit</span></div></section>
+<footer><div class="g"><div><span class="name" style="color:#fff">Skylark College</span><br>Quality education from JSS1 to SS3.</div><div><strong>School</strong><br>About us<br>Academics<br>Gallery<br>News</div><div><strong>Admissions</strong><br>How to join<br>Book a visit<br>Questions</div><div><strong>Contact</strong><br>School address<br>Phone number<br>Email address</div></div><div class="end">Skylark College. A practice project, not a real school.</div></footer>
+<script>
+// Draws the school building: two classroom wings, a front hall with columns, and a clock tower.
+const G=500,A='#2a4fcb',B='#1733a0',W='#dfe7ff';let o='';
+const p=(d,f='none',x='')=>o+=`<path d="${d}" fill="${f}" ${x}/>`,r=(x,y,w,h,f='none')=>p(`M${x} ${y}h${w}v${h}h${-w}Z`,f);
+const tree=(x,s)=>{p(`M${x} ${G}v${-90*s}M${x} ${G-55*s}l${16*s} ${-20*s}M${x} ${G-40*s}l${-15*s} ${-18*s}`);p(`M${x-46*s} ${G-88*s}c${-26*s} ${-30*s} ${-4*s} ${-66*s} ${20*s} ${-62*s}c${8*s} ${-34*s} ${54*s} ${-30*s} ${58*s} ${2*s}c${30*s} ${2*s} ${38*s} ${42*s} ${14*s} ${60*s}c${-20*s} ${16*s} ${-70*s} ${16*s} ${-92*s} 0Z`,B)};
+tree(52,1);tree(1392,1.1);
+for(const x of[110,880]){r(x,286,450,214,A);p(`M${x-18} 286 ${x+34} 232H${x+416}L${x+468} 286Z`,B);p(`M${x} 392h450M${x} 400h450`);
+ for(let i=0;i<7;i++){const a=x+28+i*60;r(a,312,34,56,i%3==1?W:B);p(`M${a+17} 312v56M${a} 340h34M${a-5} 374h44`,'none',i%3==1?'stroke="#1d3fb5"':'');
+  p(`M${a-6} ${G}V440a23 23 0 0 1 46 0V${G}Z`,B)}}
+r(676,70,88,170,A);p('M664 70 720 8 776 70Z',B);p('M720 8V-14');p('M676 128h88M676 134h88');o+='<circle cx="720" cy="99" r="21" fill="#fff"/><path d="M720 99V86M720 99l9 5" stroke="#1d3fb5"/>';p('M704 200v-36a16 16 0 0 1 32 0v36Z',B);
+r(556,240,328,260,A);p('M536 240 720 164 904 240Z',B);p('M578 230 720 182 862 230Z');r(546,240,348,16,A);
+for(let i=0;i<6;i++){const x=584+i*51.2;if(i<5&&i!=2){r(x+17,290,26,50,W);r(x+17,380,26,60,B)}r(x-1,268,16,214,'#fff');r(x-6,258,26,10,'#fff')}
+p('M700 482v-74a20 20 0 0 1 40 0v74Z',W);p('M720 388v94','none','stroke="#1d3fb5"');r(560,482,320,8,'#fff');r(544,490,352,10,'#fff');
+tree(498,.55);tree(942,.55);
+r(-5,G,1450,45,B);p(`M640 ${G} 560 540M800 ${G} 880 540`);
+document.getElementById('campus').innerHTML=o;
+document.fonts.ready.then(()=>document.body.dataset.h=document.body.offsetHeight);
+</script></body></html>

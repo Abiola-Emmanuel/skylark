@@ -1,0 +1,143 @@
+# School website
+
+**Current phase:** 4, Foundation. Plan and royal blue design approved 2026-12-29. Next: step 1 below.
+
+## Goal
+1. Finish with a set of copy-and-paste feature folders ("parts") that make the next client gig faster.
+2. Build a practice school website that uses, tests and proves those parts.
+
+## Decisions
+- Practice project. A made-up secondary school in Nigeria (JSS1 to SS3, three terms). Name: Skylark College.
+- Claude in the user's VS Code terminal writes the code. The planning chat gives prompts and checks results.
+- Stack: Next.js, Supabase, Vercel.
+- Order: public site first, then login, then the portal.
+- Look: chosen by the user, see Look below.
+
+## How a part works
+Each feature is one folder in `C:/Users/HP/.claude/skills/site-playbook/parts/`:
+- **Logic:** the code that does the work. No design in it. Normally copied unchanged.
+- **Plain example page:** shows how to connect a design to the logic. Restyled for each client.
+- **SQL file**, if it needs a table, including who may read and change it.
+- **README:** what to install, which keys to set, how to use it, what is unfinished.
+
+Keys are never in a part. Each new project has its own Supabase project and `.env.local`.
+
+## Parts
+| Part | Status | Used in the school site for |
+|---|---|---|
+| `supabase-connection` | Have it, inside `supabase-login`. Split out | Everything that saves data |
+| `login` (with logout, page protection) | Have it, inside `supabase-login`. Split out | Portal |
+| `sign-up` (with email confirmation) | Half done: shares the login form, no confirmation | Portal |
+| `password-reset` | New | Portal |
+| `send-email` | New | Visit and contact messages |
+| `contact-form` | New | Contact page |
+| `booking-form` | New | Book a visit |
+| `roles` (student, teacher, admin) | Have admin only (`admin-access`). Extend | Portal |
+| `file-upload` (and safe download) | New | Teachers' notes |
+| `announcements` (add, edit, hide, delete) | New | Portal, and news or blog on other sites |
+
+A part is saved only after it works in the school site.
+
+## Journeys
+**Visitor:** lands on Home, looks at About, Academics and Gallery, then books a visit (picks a date, leaves name, phone and email) or sends a message. Sees a confirmation.
+
+**Student:** signs up, confirms the email, waits for the admin's approval, logs in, then sees their own grades, subjects, timetable, notes and announcements.
+
+**Teacher:** signs up and is approved the same way, then enters grades, uploads notes and posts announcements for the classes they teach.
+
+**School admin:** sees visit requests and messages, approves accounts and sets each person's role, class and subjects.
+
+## Risky rules
+- A student sees only their own grades. Only the teacher of that class and subject can change them. The database enforces both.
+- A new account can see nothing until the admin approves it. Nobody can choose their own role.
+
+## Not in this version
+- Online admission form: parents can only book a visit or send a message.
+- School fees and payments: nobody can pay on the site.
+- Parent accounts: parents cannot see grades unless the student shows them.
+- Assignments, attendance, quizzes and printable report cards.
+
+## Milestones
+1. Public site: Home, About, Academics, Gallery, Contact, Book a visit. Saves `supabase-connection`, `send-email`, `contact-form`, `booking-form`.
+2. Accounts: login, sign-up, password reset, roles and approval. Saves those four parts.
+3. Portal: grades, subjects, timetable, notes, announcements. Saves `file-upload`, `announcements`.
+4. Proof: start an empty app and add login using only the saved folders. Fix whatever was missing.
+
+### Milestone 1 steps
+Each step is one prompt. Check it before starting the next.
+1. Project setup, theme file, header, footer and Home hero. Local only.
+2. GitHub and the first live link on Vercel.
+3. Rest of the Home page.
+4. About, Academics, Admissions, Gallery, News.
+5. Supabase project and connection, then the contact and visit forms with emails.
+6. Phone, keyboard and reduced motion check. Save the finished parts.
+
+## Look
+- **Mood:** mature, trusted, calm.
+- **Colours:** royal blue and white, with a darker blue for the footer and a very light blue for some section backgrounds. No other colours.
+- **Fonts:** Frank Ruhl Libre for headings, Public Sans for text.
+- **Design files:** `design/skylark-landing.png` (whole page), `design/skylark-hero.png` (top, close up), `design/landing.html` (source). Desktop only so far.
+- **Signature visual:** our own line drawing of the school building across the hero. When the page opens, its lines draw themselves once. With reduced motion on, the finished drawing is simply there.
+- **Photos** carry the rest of the page. Coloured boxes in the design are placeholders. Use free-licence photos of secondary students.
+- **Numbers** must be true of the site: 6 classes, 3 senior departments, 3 terms. No invented ratings or reviews.
+- **Wording:** plain, professional school English, like real Nigerian school sites. No clever or unusual phrases.
+- **Home sections, in order:** hero, welcome (mission, vision), why choose us, academics, life at school, news and events, how to join, questions, book a visit, footer.
+- Colours, corner sizes and fonts are named once in one theme file, so a new client means changing that file.
+- Rejected: the bright orange, purple and yellow design with the student on a pencil (`design/old-playful.png`). Too childish for a secondary school.
+
+## Pages
+| Page | Its one job | Milestone |
+|---|---|---|
+| Home | Get the visitor to book a visit | 1 |
+| About | Show what the school stands for | 1 |
+| Academics | List junior subjects and the three senior departments | 1 |
+| Admissions | Explain how to join, and answer common questions | 1 |
+| News | List news and events | 1 |
+| Gallery | Show school life in pictures | 1 |
+| Contact | Send a message | 1 |
+| Book a visit | Ask for a date | 1 |
+| Log in, Sign up, Forgot password, Reset password | One page each | 2 |
+| Waiting for approval | Tell a new user what happens next | 2 |
+| Admin | Requests, messages, people, classes, subjects | 2 |
+| Student portal | Grades, subjects, timetable, notes, announcements | 3 |
+| Teacher portal | Enter grades, upload notes, post announcements | 3 |
+
+## Data
+| Table | Holds | Who can see and change it |
+|---|---|---|
+| `visit_requests` | name, phone, email, date, class of interest, note, status | Saved by our server only. Admin reads and updates |
+| `contact_messages` | name, email, message, handled or not | Saved by our server only. Admin reads and updates |
+| `profiles` | name, role, class. Role is empty until approved | Each person reads their own. Teachers read students in their classes. Only admin sets role and class |
+| `classes`, `subjects` | names | Approved people read. Admin changes |
+| `teaching` | which teacher teaches which subject in which class | That teacher and admin read. Admin changes |
+| `grades` | student, subject, school year, term, test score (0 to 40), exam score (0 to 60) | Student reads own. That class and subject's teacher reads and changes. Admin reads |
+| `timetable` | class, day, time, subject | Approved people read. Admin changes |
+| `notes` | class, subject, title, file | Students in that class read. Their subject teacher adds and deletes |
+| `announcements` | title, text, class (empty means everyone), hidden or not | Approved people it is meant for read. Writer and admin change |
+
+- Every table has row level security on.
+- One grade per student, subject, school year and term. The database refuses a second one and any score out of range.
+- Note files sit in private storage and open through short-lived links.
+- A visit is a request, not a fixed slot. The school confirms by phone or email, so nothing can be double-booked.
+- Public forms are checked on the server, with a hidden trap field for bots and a limit on repeat sends.
+
+## Admin can
+| Item | Add | Edit | Hide | Delete |
+|---|---|---|---|---|
+| Visit requests, messages | no | status only | no | yes |
+| People | no, they sign up | role, class | remove access | no |
+| Classes, subjects, teaching, timetable | yes | yes | no | only if nothing uses it |
+| Announcements | yes | yes | yes | yes |
+
+In milestone 1 there is no admin page yet: requests arrive by email and can be seen in the Supabase dashboard.
+
+## Emails
+- To the school: new visit request, new contact message. The visitor sees a confirmation on the page, not by email.
+- To users: confirm your email, reset your password, your account is approved.
+- Sender: a separate Gmail account with an app password, for practice only. Steps are in the `supabase-login` README.
+
+## Changes
+- 2026-12-29: backend in Node.js with ES6 (`import`/`export`, `async`/`await`). Yes. Lives inside Next.js (route handlers in `src/app/api`), not a separate Express server. Logic stays in its own files, away from pages.
+- 2026-12-29: axios for requests from our pages to our own API routes. Yes. Supabase calls keep using the Supabase library, which makes its own requests. Adds one package to each part that sends a form.
+- 2026-12-29: the user finds the first landing page too thin and its wording odd. More sections and new wording. Adds two pages, Admissions and News. News is written in the code in milestone 1; the admin cannot edit it yet. The user calls the design a starting point, not the final look, so expect visual changes.
+- 2026-12-29: design changed to royal blue and white with a school building drawing. Replaces the pencil design. No code existed yet, so nothing is delayed.

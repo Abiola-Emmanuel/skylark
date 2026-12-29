@@ -29,7 +29,7 @@ export default function Footer() {
       <div className="page-width pt-16 pb-8">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-[1.6fr_1fr_1fr_1.2fr] lg:gap-12.5">
           <div className="col-span-full lg:col-span-1">
-            <p className="font-heading text-2xl font-semibold text-white">
+            <p className="font-logo text-2xl font-semibold text-white">
               Skylark College
             </p>
             <p className="mt-3">A co-educational day school, JSS1 to SS3</p>

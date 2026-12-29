@@ -19,7 +19,7 @@ export default function Header() {
       <div className="page-width flex h-16 items-center justify-between lg:h-20">
         <Link href="/" className="flex items-center gap-2.5 sm:gap-3.5">
           <Crest />
-          <span className="font-heading text-xl leading-none font-semibold whitespace-nowrap sm:text-2xl">
+          <span className="font-logo text-xl leading-none font-semibold whitespace-nowrap sm:text-2xl">
             Skylark College
           </span>
         </Link>

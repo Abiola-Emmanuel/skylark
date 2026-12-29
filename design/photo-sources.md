@@ -1,5 +1,18 @@
 # Photo sources
 
+## Home page
+
+These six are AI-made pictures. The people in them are not real students.
+
+- hero-students
+- hero-students-cutout (the same students with no background)
+- library-reading
+- art-studio
+- basketball
+- classroom-smile
+
+## Other pages
+
 All from Unsplash, under the Unsplash licence (free to use, credit not required).
 
 | File | Photographer | Link |

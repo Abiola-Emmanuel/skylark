@@ -1,6 +1,6 @@
 # School website
 
-**Current phase:** 4, Foundation. Plan and royal blue design approved 2026-12-29. Step 1 below is done and checked. Steps 3 and 4 are built and waiting for the user's check. Step 2 still needs GitHub and Vercel.
+**Current phase:** 4, Foundation. Plan and royal blue design approved 2026-12-29. Milestone 1: steps 1 to 4 are done and checked. The site is live at https://skylark-delta.vercel.app, and `main` is the live branch. Step 5 is built and waiting for the user's check. It has not yet been tried with the real Supabase and Gmail keys.
 
 ## Goal
 1. Finish with a set of copy-and-paste feature folders ("parts") that make the next client gig faster.
@@ -110,6 +110,7 @@ Each step is one prompt. Check it before starting the next.
 |---|---|---|
 | `visit_requests` | name, phone, email, date, class of interest, note, status | Saved by our server only. Admin reads and updates |
 | `contact_messages` | name, email, message, handled or not | Saved by our server only. Admin reads and updates |
+| `form_sends` | keyed hash of the sender's address, time. Rows older than an hour are deleted at the next send | Our server only |
 | `profiles` | name, role, class. Role is empty until approved | Each person reads their own. Teachers read students in their classes. Only admin sets role and class |
 | `classes`, `subjects` | names | Approved people read. Admin changes |
 | `teaching` | which teacher teaches which subject in which class | That teacher and admin read. Admin changes |
@@ -140,6 +141,8 @@ In milestone 1 there is no admin page yet: requests arrive by email and can be s
 - Sender: a separate Gmail account with an app password, for practice only. Steps are in the `supabase-login` README.
 
 ## Changes
+- 2026-12-29: step 5 adds a third small table, `form_sends`, which counts sends for the limit of 20 an hour from one address. It is that high because many Nigerian phones share one address. The limit covers both forms together. Kept apart so visit requests and messages hold no trace of the sender's address.
+- 2026-12-29: form logic is in `src/lib/forms`, `src/lib/supabase.js`, `src/lib/email.js` and `src/lib/env.js`. These become the parts in step 6.
 - 2026-12-29: backend in Node.js with ES6 (`import`/`export`, `async`/`await`). Yes. Lives inside Next.js (route handlers in `src/app/api`), not a separate Express server. Logic stays in its own files, away from pages.
 - 2026-12-29: axios for requests from our pages to our own API routes. Yes. Supabase calls keep using the Supabase library, which makes its own requests. Adds one package to each part that sends a form.
 - 2026-12-29: the user finds the first landing page too thin and its wording odd. More sections and new wording. Adds two pages, Admissions and News. News is written in the code in milestone 1; the admin cannot edit it yet. The user calls the design a starting point, not the final look, so expect visual changes.

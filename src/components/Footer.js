@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SchoolDetails from "./SchoolDetails";
 
 const columns = [
   {
@@ -49,9 +50,7 @@ export default function Footer() {
           ))}
           <div>
             <h2 className={headingStyle}>Contact</h2>
-            <p>School address</p>
-            <p>Phone number</p>
-            <p>Email address</p>
+            <SchoolDetails linkClassName="hover:text-white hover:underline" />
           </div>
         </div>
         <p className="mt-10 border-t border-brand-line pt-4.5">

@@ -14,7 +14,7 @@ const publicSans = Public_Sans({
 });
 
 export const metadata = {
-  title: "Skylark College",
+  title: { default: "Skylark College", template: "%s | Skylark College" },
   description:
     "Skylark College is a co-educational secondary school offering quality education from JSS1 to SS3 in a safe, supportive environment.",
 };

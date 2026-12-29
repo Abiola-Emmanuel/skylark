@@ -1,6 +1,6 @@
 # School website
 
-**Current phase:** 4, Foundation. Plan and royal blue design approved 2026-12-29. Next: step 1 below.
+**Current phase:** 4, Foundation. Plan and royal blue design approved 2026-12-29. Step 1 below is done and checked. Steps 3 and 4 are built and waiting for the user's check. Step 2 still needs GitHub and Vercel.
 
 ## Goal
 1. Finish with a set of copy-and-paste feature folders ("parts") that make the next client gig faster.
@@ -12,6 +12,7 @@
 - Stack: Next.js, Supabase, Vercel.
 - Order: public site first, then login, then the portal.
 - Look: chosen by the user, see Look below.
+- The user does all commits, merges and pushes.
 
 ## How a part works
 Each feature is one folder in `C:/Users/HP/.claude/skills/site-playbook/parts/`:
@@ -78,6 +79,8 @@ Each step is one prompt. Check it before starting the next.
 - **Fonts:** Frank Ruhl Libre for headings, Public Sans for text.
 - **Design files:** `design/skylark-landing.png` (whole page), `design/skylark-hero.png` (top, close up), `design/landing.html` (source). Desktop only so far.
 - **Signature visual:** our own line drawing of the school building across the hero. When the page opens, its lines draw themselves once. With reduced motion on, the finished drawing is simply there.
+- **Sticky header:** a white bar with fully rounded ends, centred on the blue. It stays at the top of the screen while the page scrolls.
+- **Phone menu:** the white bar stretches down into the menu while the skylark flies from the crest, past the links, and lands beside "Book a visit". About 0.7 seconds, once per opening. With reduced motion on, the menu is simply open.
 - **Photos** carry the rest of the page. Coloured boxes in the design are placeholders. Use free-licence photos of secondary students.
 - **Numbers** must be true of the site: 6 classes, 3 senior departments, 3 terms. No invented ratings or reviews.
 - **Wording:** plain, professional school English, like real Nigerian school sites. No clever or unusual phrases.
@@ -140,4 +143,5 @@ In milestone 1 there is no admin page yet: requests arrive by email and can be s
 - 2026-12-29: backend in Node.js with ES6 (`import`/`export`, `async`/`await`). Yes. Lives inside Next.js (route handlers in `src/app/api`), not a separate Express server. Logic stays in its own files, away from pages.
 - 2026-12-29: axios for requests from our pages to our own API routes. Yes. Supabase calls keep using the Supabase library, which makes its own requests. Adds one package to each part that sends a form.
 - 2026-12-29: the user finds the first landing page too thin and its wording odd. More sections and new wording. Adds two pages, Admissions and News. News is written in the code in milestone 1; the admin cannot edit it yet. The user calls the design a starting point, not the final look, so expect visual changes.
+- 2026-12-29: the header is a white rounded bar in the centre, on the blue, not a full-width white strip. Yes. Differs from the design files.
 - 2026-12-29: design changed to royal blue and white with a school building drawing. Replaces the pencil design. No code existed yet, so nothing is delayed.

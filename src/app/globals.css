@@ -11,15 +11,23 @@
   --color-brand-pale: #dfe7ff;
   --color-brand-line: #3a4f9c;
   --color-ink: #111a3a;
+  --color-ink-soft: #4c5675;
   --color-tint: #edf1fc;
   --color-rule: #c5cfec;
 
   --radius-*: initial;
   --radius-control: 3px;
+  --radius-panel: 24px;
+  --radius-bar: 999px;
 
   --text-hero: clamp(2.75rem, 6.4vw, 5.75rem);
   --text-hero--line-height: 1;
   --text-hero--letter-spacing: -0.016em;
+  --text-title: clamp(2.25rem, 3.6vw, 3.25rem);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.01em;
+  --text-subtitle: 1.6875rem;
+  --text-subtitle--line-height: 1.1;
 }
 
 /* The font files are loaded in layout.js. */
@@ -29,6 +37,11 @@
 }
 
 @layer base {
+  /* Keeps links and headings we jump to clear of the sticky header. */
+  html {
+    scroll-padding-top: 7.5rem;
+  }
+
   :focus-visible {
     outline: 2px solid;
     outline-offset: 3px;
@@ -65,5 +78,215 @@
 @keyframes fade-fill {
   from {
     fill-opacity: 0;
+  }
+}
+
+/* Phone menu: the white bar stretches down into the panel while the skylark flies from
+   the crest to the end of the list. The rules outside the media query are the finished
+   menu, which is all that reduced motion gets. */
+.menu-panel {
+  --ease-panel: cubic-bezier(0.3, 0.7, 0.3, 1);
+
+  /* The white panel. Its top 2rem only fills the gaps under the bar's round corners. */
+  &::before {
+    --corner: #0000 calc(2rem - 1.5px), var(--color-white) calc(2rem - 1px);
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 100% 0, var(--corner)) 0 0 / 2rem 2rem no-repeat,
+      radial-gradient(circle at 0 0, var(--corner)) 100% 0 / 2rem 2rem no-repeat,
+      linear-gradient(var(--color-white) 0 0) 0 calc(2rem - 0.5px) no-repeat;
+    clip-path: inset(0 0 calc(100% - 2rem) round 0 0 2rem 2rem);
+  }
+
+  /* Its shadow, kept below the bar. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: var(--radius-panel);
+    box-shadow: 0 10px 15px -3px --alpha(var(--color-brand-dark) / 20%);
+    clip-path: inset(2rem -2rem -2rem);
+    opacity: 0;
+  }
+
+  ul {
+    clip-path: inset(0 0 100%);
+  }
+
+  &:popover-open {
+    &::before {
+      clip-path: inset(0 round 0 0 var(--radius-panel) var(--radius-panel));
+
+      @starting-style {
+        clip-path: inset(0 0 calc(100% - 2rem) round 0 0 2rem 2rem);
+      }
+    }
+
+    &::after {
+      opacity: 1;
+    }
+
+    ul {
+      clip-path: inset(0);
+    }
+  }
+}
+
+/* Only one bird shows at a time: this one while the menu is open, the crest's when it is not.
+   It is moved from the crest to the middle of the last row, in rem like the rows. */
+.menu-bird {
+  --land-y: 25.25rem;
+  translate: 8.75rem;
+  transform: translateY(var(--land-y));
+
+  @media (width >= 40rem) {
+    --land-y: 21.25rem;
+  }
+
+  .menu-panel:not(:popover-open) & {
+    visibility: hidden;
+  }
+
+  /* shortcut: on screens too short for the whole list the bird stays on the crest,
+     because the list scrolls there and the bird would not move with it. */
+  @media (height < 32rem) {
+    display: none;
+  }
+}
+
+@media (height >= 32rem) {
+  header:has(.menu-panel:popover-open) .crest-bird {
+    opacity: 0;
+  }
+}
+
+/* Menu button: the three lines turn into an X. */
+.menu-button {
+  path {
+    transform-origin: 12px 12px;
+  }
+
+  &:has(+ :popover-open) {
+    path:nth-child(1) {
+      transform: rotate(45deg) translateY(7px);
+    }
+
+    path:nth-child(2) {
+      transform: scaleX(0);
+      opacity: 0;
+    }
+
+    path:nth-child(3) {
+      transform: rotate(-45deg) translateY(-7px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* display and overlay keep the menu on screen until it has folded up. */
+  .menu-panel {
+    transition:
+      display 0.25s allow-discrete,
+      overlay 0.25s allow-discrete;
+
+    &::before,
+    ul {
+      transition: clip-path 0.25s ease-in-out;
+    }
+
+    &:popover-open {
+      &::before {
+        transition: clip-path 0.5s var(--ease-panel);
+      }
+
+      &::after {
+        animation: menu-fade 0.3s 0.3s backwards;
+      }
+
+      /* The links are there to tap at once, only see-through. */
+      ul {
+        transition: none;
+      }
+
+      /* Timed so each link comes in as the bird reaches it. */
+      li {
+        animation: menu-link 0.19s ease-out calc(120ms + var(--row) * 64ms) backwards;
+      }
+
+      /* Different easing across and down is what bends the flight into a curve. */
+      .menu-bird {
+        animation:
+          bird-across 0.7s cubic-bezier(0.2, 0.4, 0.2, 1),
+          bird-down 0.7s cubic-bezier(0.4, 0.15, 0.6, 0.95),
+          bird-colour 0.7s linear;
+      }
+
+      .menu-bird path {
+        animation: bird-tilt 0.7s ease-in-out;
+      }
+    }
+  }
+
+  .menu-bird path {
+    transform-origin: 20px 24px;
+  }
+
+  .crest-bird {
+    transition: opacity 0.2s;
+
+    header:has(.menu-panel:popover-open) & {
+      transition: none;
+    }
+  }
+
+  .menu-button path {
+    transition:
+      transform 0.3s ease-in-out,
+      opacity 0.2s;
+  }
+}
+
+@keyframes menu-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes menu-link {
+  from {
+    opacity: 0;
+    transform: translateX(-0.75rem);
+  }
+}
+
+@keyframes bird-across {
+  from {
+    translate: 0;
+  }
+}
+
+@keyframes bird-down {
+  from {
+    transform: translateY(0);
+  }
+}
+
+/* White on the blue shield, blue once it is over the white panel. */
+@keyframes bird-colour {
+  0%,
+  6% {
+    fill: var(--color-white);
+  }
+  12% {
+    fill: var(--color-brand);
+  }
+}
+
+@keyframes bird-tilt {
+  40% {
+    transform: rotate(28deg);
   }
 }

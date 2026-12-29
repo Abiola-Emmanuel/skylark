@@ -3,7 +3,8 @@ import SchoolBuilding from "./SchoolBuilding";
 
 export default function Hero() {
   return (
-    <section className="overflow-hidden bg-brand pt-12 text-white lg:pt-19">
+    // -mb-px pb-px: runs 1px under the next section, so no white line shows between them.
+    <section className="-mb-px overflow-hidden bg-brand pt-12 pb-px text-white lg:pt-19">
       <div className="page-width grid gap-7 lg:grid-cols-[1.55fr_1fr] lg:items-end lg:gap-17.5">
         <h1 className="font-heading text-hero font-medium text-balance">
           Building bright futures together

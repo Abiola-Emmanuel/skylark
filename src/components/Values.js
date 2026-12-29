@@ -19,16 +19,20 @@ const values = [
 
 export default function Values() {
   return (
-    <section id="values" className="page-width pb-16 lg:pb-26">
-      <h2 className="font-heading text-title font-medium">Our values</h2>
-      <ul className="mt-10 grid gap-10 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
-        {values.map(({ title, text }) => (
-          <li key={title} className="border-t-2 border-ink pt-5">
-            <h3 className="font-heading text-subtitle font-medium">{title}</h3>
-            <p className="mt-2 text-lg text-ink-soft">{text}</p>
-          </li>
-        ))}
-      </ul>
+    <section id="values" className="border-t border-rule">
+      <div className="page-width section-space">
+        <h2 className="font-heading text-title">Our values</h2>
+        <ul className="mt-10 grid gap-x-16 md:grid-cols-2">
+          {values.map(({ title, text }) => (
+            <li key={title} className="border-t border-rule py-6">
+              <h3 className="font-heading text-subtitle">
+                {title}
+              </h3>
+              <p className="mt-1 text-lg text-ink-soft">{text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

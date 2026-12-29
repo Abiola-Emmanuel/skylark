@@ -16,29 +16,25 @@ export default function Welcome({ title = "Welcome to Skylark College" }) {
   return (
     <section
       id="welcome"
-      className="page-width grid gap-10 py-16 lg:grid-cols-2 lg:items-center lg:gap-20 lg:py-26"
+      className="page-width section-space grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16"
     >
       <Photo
         {...photos.students}
-        sizes="(min-width: 1440px) 584px, (min-width: 1024px) 45vw, 100vw"
-        className="aspect-4/3 lg:aspect-auto lg:h-125"
+        sizes="(min-width: 1440px) 608px, (min-width: 1024px) 45vw, 100vw"
+        className="aspect-4/3"
       />
       <div>
-        <h2 className="font-heading text-title font-medium text-balance">
-          {title}
-        </h2>
-        <p className="mt-5.5 text-lg">
+        <h2 className="font-heading text-title">{title}</h2>
+        <p className="mt-5 text-lg text-ink-soft">
           We provide a well-rounded education that prepares students for WAEC,
           NECO, university and life after school. Our students are taught to
           think clearly, work hard and treat others with respect.
         </p>
-        <div className="mt-8.5 grid gap-8.5 sm:grid-cols-2">
+        <div className="mt-8 grid gap-6 border-t border-rule pt-8 sm:grid-cols-2 sm:gap-8">
           {aims.map(({ title, text }) => (
             <div key={title}>
-              <h3 className="font-heading text-[1.4375rem] font-medium text-brand">
-                {title}
-              </h3>
-              <p className="mt-1.5 text-[1.0625rem]">{text}</p>
+              <h3 className="font-heading text-subtitle">{title}</h3>
+              <p className="mt-2 text-ink-soft">{text}</p>
             </div>
           ))}
         </div>

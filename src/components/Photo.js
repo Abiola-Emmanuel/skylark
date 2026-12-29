@@ -1,21 +1,10 @@
 import Image from "next/image";
 
-// Until there is a photo, leave out src and alt: a pale blue box with the label shows instead.
-// className sets the size, which is the same for both.
-export default function Photo({ src, alt, label, sizes, className }) {
-  if (!src) {
-    return (
-      <p
-        className={`flex items-end bg-brand-pale px-6 py-5 text-base text-brand-dark ${className}`}
-      >
-        Photo: {label}
-      </p>
-    );
-  }
-
+// className sets the size. Other props, like sizes and preload, go to the image.
+export default function Photo({ className, alt, ...image }) {
   return (
-    <div className={`relative ${className}`}>
-      <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
+    <div className={`relative overflow-hidden rounded-panel bg-tint ${className}`}>
+      <Image {...image} alt={alt} fill className="object-cover" />
     </div>
   );
 }

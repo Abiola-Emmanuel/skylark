@@ -19,7 +19,7 @@ export default function Field({
         {label}
       </label>
       {hint && (
-        <p id={`${name}-hint`} className="mt-1 text-ink-soft">
+        <p id={`${name}-hint`} className="mt-1 text-sm text-ink-soft">
           {hint}
         </p>
       )}
@@ -28,11 +28,11 @@ export default function Field({
         name={name}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy || undefined}
-        className={`mt-2 block w-full min-w-0 rounded-control border border-ink-soft bg-white px-4 text-lg outline-brand aria-invalid:border-2 aria-invalid:border-ink ${Control === "textarea" ? "py-3" : "h-14"}`}
+        className={`mt-2 block w-full min-w-0 rounded-control border border-ink-soft bg-white px-4 text-lg transition-colors hover:border-brand focus:border-brand focus:outline-2 focus:-outline-offset-1 focus:outline-brand aria-invalid:border-alert ${Control === "textarea" ? "py-3" : "h-13"}`}
         {...props}
       />
       {error && (
-        <p id={`${name}-error`} className="mt-2 flex gap-2 font-semibold">
+        <p id={`${name}-error`} className="mt-2 flex gap-2 font-medium text-alert">
           <svg
             viewBox="0 0 24 24"
             className="mt-0.5 size-5 shrink-0 fill-none stroke-current stroke-2"

@@ -10,12 +10,10 @@ export default function Form({ form, button, success, className = "", children }
         ref={takeFocus}
         tabIndex={-1}
         role="status"
-        className={`border-t-2 border-brand bg-tint p-6 outline-none md:p-10 ${className}`}
+        className={`rounded-panel border border-rule bg-tint p-6 outline-none md:p-10 ${className}`}
       >
-        <h2 className="font-heading text-subtitle font-medium">
-          {success.title}
-        </h2>
-        <p className="mt-3 text-lg text-ink-soft">{success.text}</p>
+        <h2 className="font-heading text-subtitle">{success.title}</h2>
+        <p className="mt-2 text-lg text-ink-soft">{success.text}</p>
       </div>
     );
 
@@ -28,12 +26,12 @@ export default function Form({ form, button, success, className = "", children }
         <label htmlFor="subject">Leave this empty</label>
         <input id="subject" name="subject" tabIndex={-1} autoComplete="off" />
       </div>
-      <p role="alert" className="mt-6 font-semibold empty:hidden">
+      <p role="alert" className="mt-6 rounded-control border border-alert p-4 font-medium text-alert empty:hidden">
         {message}
       </p>
       <button
         aria-disabled={status === "sending"}
-        className="mt-8 w-full cursor-pointer rounded-control bg-brand px-7 py-4 text-[1.0625rem] font-semibold text-white outline-brand hover:bg-brand-shade aria-disabled:cursor-default aria-disabled:bg-ink-soft sm:w-auto"
+        className="button mt-8 w-full cursor-pointer bg-brand px-7 py-4 text-white hover:bg-brand-dark aria-disabled:cursor-default aria-disabled:bg-ink-soft sm:w-auto"
       >
         {status === "sending" ? "Sending..." : button}
       </button>

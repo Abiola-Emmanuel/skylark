@@ -1,11 +1,9 @@
 "use client";
 
 import ButtonLink from "./ButtonLink";
-import { Skylark } from "./Crest";
 import NavLink from "./NavLink";
 
 // The browser's own popover gives us Escape, click outside and focus return.
-// The opening animation is in globals.css.
 export default function MobileMenu({ links }) {
   return (
     <div className="lg:hidden">
@@ -13,7 +11,7 @@ export default function MobileMenu({ links }) {
         type="button"
         popoverTarget="mobile-menu"
         aria-label="Menu"
-        className="menu-button -mr-2.5 block cursor-pointer rounded-bar p-2.5 -outline-offset-2"
+        className="menu-button -mr-2.5 block cursor-pointer p-2.5 -outline-offset-2"
       >
         <svg
           viewBox="0 0 24 24"
@@ -26,42 +24,35 @@ export default function MobileMenu({ links }) {
         </svg>
       </button>
 
-      {/* Starts at the middle of the bar (top-12) and is see-through there (pt-8), so the two join. */}
+      {/* top-16.25 is the header's height with its line. */}
       <nav
         id="mobile-menu"
         popover="auto"
         aria-label="Main"
-        className="menu-panel pointer-events-none fixed inset-x-4 top-12 bottom-auto w-auto overflow-visible bg-transparent pt-8 text-ink"
+        className="fixed inset-x-0 top-16.25 bottom-auto max-h-[calc(100dvh-4.0625rem)] w-auto overflow-y-auto border-b border-rule bg-white text-ink"
         onClick={(event) => {
           // Moving to another page keeps the header, so close the menu here.
           if (event.target.closest("a")) event.currentTarget.hidePopover();
         }}
       >
-        <ul className="pointer-events-auto relative max-h-[calc(100dvh-6.5rem)] overflow-y-auto pb-2">
-          {links.map(({ href, label }, index) => (
-            <li
-              key={href}
-              style={{ "--row": index }}
-              className="h-14 border-rule not-first:border-t"
-            >
-              <NavLink
-                href={href}
-                className="flex h-full items-center px-4 text-lg font-medium -outline-offset-6 sm:px-6"
-              >
+        <ul className="page-width py-2">
+          {links.map(({ href, label }) => (
+            <li key={href} className="border-rule not-first:border-t">
+              <NavLink href={href} className="block py-3.5 text-lg font-medium">
                 {label}
               </NavLink>
             </li>
           ))}
-          <li
-            style={{ "--row": links.length }}
-            className="flex h-18 items-center border-t border-rule px-4 sm:hidden"
-          >
-            <ButtonLink href="/book-a-visit" variant="header">
+          <li className="flex border-t border-rule py-4 sm:hidden">
+            <ButtonLink
+              href="/book-a-visit"
+              variant="header"
+              className="flex-1"
+            >
               Book a visit
             </ButtonLink>
           </li>
         </ul>
-        <Skylark className="menu-bird absolute -top-6.5 left-4 fill-brand sm:left-6" />
       </nav>
     </div>
   );

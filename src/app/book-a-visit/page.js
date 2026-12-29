@@ -11,8 +11,10 @@ export default function BookAVisit() {
   return (
     <>
       <PageHeader {...metadata} />
-      <section className="page-width py-16 lg:py-26">
-        <VisitForm />
+      <section className="page-width section-space">
+        <div className="max-w-4xl">
+          <VisitForm />
+        </div>
       </section>
     </>
   );

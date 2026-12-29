@@ -10,7 +10,7 @@ export default function NotFound() {
   return (
     <>
       <PageHeader {...metadata} />
-      <div className="page-width flex py-16 lg:py-26">
+      <div className="page-width flex section-space">
         <ButtonLink href="/" variant="header">
           Back to Home
         </ButtonLink>

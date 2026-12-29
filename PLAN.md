@@ -1,6 +1,6 @@
 # School website
 
-**Current phase:** 4, Foundation. Plan and royal blue design approved 2026-12-29. Milestone 1: steps 1 to 4 are done and checked. The site is live at https://skylark-delta.vercel.app, and `main` is the live branch. Step 5 is built and waiting for the user's check. It has not yet been tried with the real Supabase and Gmail keys.
+**Current phase:** 4, Foundation. Plan and royal blue design approved 2026-12-29. Milestone 1: steps 1 to 5 are done and checked. The site is live at https://skylark-delta.vercel.app, and `main` is the live branch. Step 5, the contact and visit forms, is live and tested. Step 6 is built and waiting for the user's check.
 
 ## Goal
 1. Finish with a set of copy-and-paste feature folders ("parts") that make the next client gig faster.
@@ -26,13 +26,10 @@ Keys are never in a part. Each new project has its own Supabase project and `.en
 ## Parts
 | Part | Status | Used in the school site for |
 |---|---|---|
-| `supabase-connection` | Have it, inside `supabase-login`. Split out | Everything that saves data |
+| `visitor-forms` (contact form, booking form, server checks, server connection to Supabase, email sending) | Saved in step 6. Tried in an empty app | Contact page, Book a visit |
 | `login` (with logout, page protection) | Have it, inside `supabase-login`. Split out | Portal |
 | `sign-up` (with email confirmation) | Half done: shares the login form, no confirmation | Portal |
 | `password-reset` | New | Portal |
-| `send-email` | New | Visit and contact messages |
-| `contact-form` | New | Contact page |
-| `booking-form` | New | Book a visit |
 | `roles` (student, teacher, admin) | Have admin only (`admin-access`). Extend | Portal |
 | `file-upload` (and safe download) | New | Teachers' notes |
 | `announcements` (add, edit, hide, delete) | New | Portal, and news or blog on other sites |
@@ -59,7 +56,7 @@ A part is saved only after it works in the school site.
 - Assignments, attendance, quizzes and printable report cards.
 
 ## Milestones
-1. Public site: Home, About, Academics, Gallery, Contact, Book a visit. Saves `supabase-connection`, `send-email`, `contact-form`, `booking-form`.
+1. Public site: Home, About, Academics, Gallery, Contact, Book a visit. Saves `visitor-forms`.
 2. Accounts: login, sign-up, password reset, roles and approval. Saves those four parts.
 3. Portal: grades, subjects, timetable, notes, announcements. Saves `file-upload`, `announcements`.
 4. Proof: start an empty app and add login using only the saved folders. Fix whatever was missing.
@@ -74,18 +71,18 @@ Each step is one prompt. Check it before starting the next.
 6. Phone, keyboard and reduced motion check. Save the finished parts.
 
 ## Look
-- **Mood:** mature, trusted, calm.
-- **Colours:** royal blue and white, with a darker blue for the footer and a very light blue for some section backgrounds. No other colours.
-- **Fonts:** Frank Ruhl Libre for headings, Public Sans for text.
-- **Design files:** `design/skylark-landing.png` (whole page), `design/skylark-hero.png` (top, close up), `design/landing.html` (source). Desktop only so far.
-- **Signature visual:** our own line drawing of the school building across the hero. When the page opens, its lines draw themselves once. With reduced motion on, the finished drawing is simply there.
-- **Sticky header:** a white bar with fully rounded ends, centred on the blue. It stays at the top of the screen while the page scrolls.
-- **Phone menu:** the white bar stretches down into the menu while the skylark flies from the crest, past the links, and lands beside "Book a visit". About 0.7 seconds, once per opening. With reduced motion on, the menu is simply open.
-- **Photos** carry the rest of the page. Coloured boxes in the design are placeholders. Use free-licence photos of secondary students.
+- **Mood:** clean and professional. White space, thin lines, and real photos do the work. No decoration.
+- **Colours:** white and royal blue, with a very pale blue behind some sections. Main buttons are royal blue. Red only for form errors.
+- **Fonts:** Source Serif 4 for headings, Public Sans for text.
+- **Design files:** `design/opengraph.html` is the link preview picture. `design/photo-sources.md` lists where each photo came from. The other files in `design` show older designs. `design/old-cloth-look.tgz` holds the whole adire cloth version.
+- **Drawing:** the school building above the footer. It does not move.
+- **Motion:** only colour changes on hover, and questions that open smoothly.
+- **Photos** are in full colour, from Unsplash. Replace them with the school's own for a real client.
 - **Numbers** must be true of the site: 6 classes, 3 senior departments, 3 terms. No invented ratings or reviews.
 - **Wording:** plain, professional school English, like real Nigerian school sites. No clever or unusual phrases.
 - **Home sections, in order:** hero, welcome (mission, vision), why choose us, academics, life at school, news and events, how to join, questions, book a visit, footer.
 - Colours, corner sizes and fonts are named once in one theme file, so a new client means changing that file.
+- Rejected: the adire cloth design. The user wants white and royal blue, clean and professional.
 - Rejected: the bright orange, purple and yellow design with the student on a pencil (`design/old-playful.png`). Too childish for a secondary school.
 
 ## Pages
@@ -141,8 +138,12 @@ In milestone 1 there is no admin page yet: requests arrive by email and can be s
 - Sender: a separate Gmail account with an app password, for practice only. Steps are in the `supabase-login` README.
 
 ## Changes
+- 2026-12-29: white and royal blue again, instead of the adire cloth. Asked for by the user. The cloth, stencil font, motifs and page animations are gone. New hero heading and Unsplash photos. Forms work as before. No new packages.
+- 2026-12-29: new look, indigo cloth instead of royal blue. Asked for by the user, with free choice of style. Only the look changed: wording, forms and pages work as before. No new packages.
+- 2026-12-29: the four planned form parts (`supabase-connection`, `send-email`, `contact-form`, `booking-form`) became one folder, `visitor-forms`, because the forms need all four together. One copy is enough.
+- 2026-12-29: step 6 adds a link preview picture, `src/app/opengraph-image.png`. It is a fixed picture, so make a new one if the name, slogan or colours change. The site address comes from Vercel (`VERCEL_PROJECT_PRODUCTION_URL`).
 - 2026-12-29: step 5 adds a third small table, `form_sends`, which counts sends for the limit of 20 an hour from one address. It is that high because many Nigerian phones share one address. The limit covers both forms together. Kept apart so visit requests and messages hold no trace of the sender's address.
-- 2026-12-29: form logic is in `src/lib/forms`, `src/lib/supabase.js`, `src/lib/email.js` and `src/lib/env.js`. These become the parts in step 6.
+- 2026-12-29: form logic is in `src/lib/forms`, `src/lib/supabase.js`, `src/lib/email.js` and `src/lib/env.js`. They were saved as `visitor-forms` in step 6.
 - 2026-12-29: backend in Node.js with ES6 (`import`/`export`, `async`/`await`). Yes. Lives inside Next.js (route handlers in `src/app/api`), not a separate Express server. Logic stays in its own files, away from pages.
 - 2026-12-29: axios for requests from our pages to our own API routes. Yes. Supabase calls keep using the Supabase library, which makes its own requests. Adds one package to each part that sends a form.
 - 2026-12-29: the user finds the first landing page too thin and its wording odd. More sections and new wording. Adds two pages, Admissions and News. News is written in the code in milestone 1; the admin cannot edit it yet. The user calls the design a starting point, not the final look, so expect visual changes.

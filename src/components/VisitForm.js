@@ -26,7 +26,6 @@ export default function VisitForm() {
         title: "Thank you. We have received your request.",
         text: "Our admissions team will call or email you to confirm your visit.",
       }}
-      className="max-w-3xl"
     >
       <Field
         label="Your name"

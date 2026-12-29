@@ -6,14 +6,11 @@ const facts = [
 
 export default function Facts() {
   return (
-    <section aria-label="School facts" className="bg-brand-dark text-white">
-      <ul className="page-width grid py-4 md:grid-cols-3 md:py-7.5">
+    <section aria-label="School facts" className="bg-brand text-white">
+      <ul className="page-width grid gap-4 py-8 sm:grid-cols-3 sm:gap-8">
         {facts.map(({ number, label }) => (
-          <li
-            key={label}
-            className="flex items-center gap-5 py-2 text-lg md:gap-3 md:py-0 md:text-base lg:gap-5 lg:text-lg"
-          >
-            <span className="font-heading text-[3.625rem] leading-[1.1] font-medium">
+          <li key={label} className="flex items-baseline gap-3 text-lg">
+            <span className="font-heading text-[2.5rem] leading-none font-semibold">
               {number}
             </span>{" "}
             {label}

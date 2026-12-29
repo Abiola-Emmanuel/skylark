@@ -9,7 +9,7 @@ export default function NavLink({ href, className, children }) {
     <Link
       href={href}
       aria-current={usePathname() === href ? "page" : undefined}
-      className={`decoration-2 underline-offset-8 hover:text-brand aria-[current=page]:text-brand aria-[current=page]:underline ${className}`}
+      className={`decoration-2 underline-offset-8 transition-colors hover:text-brand aria-[current=page]:text-brand aria-[current=page]:underline ${className}`}
     >
       {children}
     </Link>

@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* The look of the site. For a new client, change the values here. */
+@theme {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-brand: #1d3fb5;
+  --color-brand-dark: #0e2169;
+  --color-brand-shade: #1733a0;
+  --color-brand-light: #2a4fcb;
+  --color-brand-pale: #dfe7ff;
+  --color-brand-line: #3a4f9c;
+  --color-ink: #111a3a;
+  --color-tint: #edf1fc;
+  --color-rule: #c5cfec;
+
+  --radius-*: initial;
+  --radius-control: 3px;
+
+  --text-hero: clamp(2.75rem, 6.4vw, 5.75rem);
+  --text-hero--line-height: 1;
+  --text-hero--letter-spacing: -0.016em;
 }
 
+/* The font files are loaded in layout.js. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-frank-ruhl-libre), serif;
+  --font-sans: var(--font-public-sans), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  :focus-visible {
+    outline: 2px solid;
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Same side margins for every section. */
+@utility page-width {
+  @apply mx-auto w-full max-w-360 px-5 md:px-10 lg:px-12 xl:px-24;
+}
+
+/* School building: lines draw first, then the colours fade in.
+   Without these rules the drawing is simply finished, which is what reduced motion gets. */
+@media (prefers-reduced-motion: no-preference) {
+  .school-building :is(path, circle) {
+    animation:
+      draw-line 1.6s ease-in-out var(--delay, 0s) backwards,
+      fade-fill 0.8s ease-out calc(var(--delay, 0s) + 1.1s) backwards;
+  }
+}
+
+/* Every shape has pathLength 1. The dash is a little longer so no dot or gap shows at the ends. */
+@keyframes draw-line {
+  from {
+    stroke-dasharray: 1.02 2;
+    stroke-dashoffset: 1.03;
+  }
+  to {
+    stroke-dasharray: 1.02 2;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fade-fill {
+  from {
+    fill-opacity: 0;
+  }
 }

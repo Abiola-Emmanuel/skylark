@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { useLoad } from "@/lib/admin/api";
-import Button from "./Button";
-import Problem from "./Problem";
+import { Waiting } from "./List";
 import Title from "./Title";
 
 const cards = [
@@ -13,22 +12,13 @@ const cards = [
 ];
 
 export default function Overview({ title }) {
-  const { data, error, reload } = useLoad("overview");
+  const overview = useLoad("overview");
+  const { data } = overview;
 
   return (
     <>
       <Title>{title}</Title>
-      {error && (
-        <Problem>
-          <p className="mb-3">{error}</p>
-          <Button onClick={reload}>Try again</Button>
-        </Problem>
-      )}
-      {!data && !error && (
-        <p role="status" className="mt-8 text-ink-soft">
-          Loading...
-        </p>
-      )}
+      {!data && <Waiting from={overview} />}
       {data && (
         <ul className="mt-8 grid gap-4 md:grid-cols-3">
           {cards.map(({ name, href, one, many }) => (

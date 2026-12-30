@@ -68,9 +68,25 @@ function Pages({ page, total, params }) {
   );
 }
 
+// Shown until the data is there. from comes from useLoad or useList.
+export function Waiting({ from: { error, reload } }) {
+  if (error)
+    return (
+      <Problem>
+        <p className="mb-3">{error}</p>
+        <Button onClick={reload}>Try again</Button>
+      </Problem>
+    );
+  return (
+    <p role="status" className="mt-8 text-ink-soft">
+      Loading...
+    </p>
+  );
+}
+
 // Loading, failed, empty, or the rows with page links under them. list comes from useList.
 export default function List({ list, empty, children }) {
-  const { data, error, reload, params, page } = list;
+  const { data, error, params, page } = list;
   // The last row of a later page was deleted.
   const pastEnd = page > 1 && data?.rows.length === 0;
 
@@ -81,19 +97,7 @@ export default function List({ list, empty, children }) {
     window.history.replaceState(null, "", `?${next}`);
   }, [pastEnd, params]);
 
-  if (error)
-    return (
-      <Problem>
-        <p className="mb-3">{error}</p>
-        <Button onClick={reload}>Try again</Button>
-      </Problem>
-    );
-  if (!data || pastEnd)
-    return (
-      <p role="status" className="mt-8 text-ink-soft">
-        Loading...
-      </p>
-    );
+  if (error || !data || pastEnd) return <Waiting from={list} />;
   if (!data.rows.length)
     return <p className="mt-8 rounded-panel bg-tint p-6 text-ink-soft">{empty}</p>;
 
@@ -104,3 +108,13 @@ export default function List({ list, empty, children }) {
     </div>
   );
 }
+
+// One tab for each class. The server also starts with the first one.
+export const ClassTabs = ({ classes, params }) => (
+  <Tabs
+    label="Classes"
+    name="class_id"
+    choices={classes.map(({ id, name }) => [String(id), name])}
+    params={params}
+  />
+);

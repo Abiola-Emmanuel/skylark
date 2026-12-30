@@ -6,11 +6,16 @@ import { usePathname } from "next/navigation";
 const links = [
   { href: "/admin", label: "Overview" },
   { href: "/admin/people", label: "People" },
+  { href: "/admin/subjects", label: "Subjects" },
+  { href: "/admin/teaching", label: "Teaching" },
+  { href: "/admin/timetable", label: "Timetable" },
+  { href: "/admin/announcements", label: "Announcements" },
   { href: "/admin/visits", label: "Visits" },
   { href: "/admin/messages", label: "Messages" },
+  { href: "/admin/settings", label: "School settings" },
 ];
 
-// A side menu on a computer, two short rows on a phone.
+// A side menu on a computer, three short rows on a phone.
 export default function Menu() {
   const page = usePathname();
 

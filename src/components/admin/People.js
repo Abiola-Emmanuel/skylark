@@ -2,12 +2,11 @@
 
 import Form from "next/form";
 import Link from "next/link";
-import { useState } from "react";
 import { lagosTime } from "@/lib/dates";
 import Button, { buttonStyle } from "./Button";
 import { ConfirmDialog } from "./Dialog";
 import List, { Tabs, useList } from "./List";
-import Notice from "./Notice";
+import Notice, { useDone } from "./Notice";
 import PersonForm, { roleNames } from "./PersonForm";
 import Table from "./Table";
 import Title from "./Title";
@@ -23,22 +22,12 @@ const nameOf = (person) => person.full_name || "No name";
 
 export default function People({ title }) {
   const list = useList("people");
-  const [notice, setNotice] = useState("");
-  // { action, person }, where action is "edit", "remove" or "delete".
-  const [open, setOpen] = useState(null);
+  // open is { action, person }, where action is "edit", "remove" or "delete".
+  const { open, setOpen, close, done, notice, setNotice } = useDone(list.reload);
 
   const tab = list.params.get("tab") ?? "waiting";
   const search = list.params.get("search") ?? "";
   const classes = list.data?.classes ?? [];
-
-  const close = () => setOpen(null);
-  function done(text) {
-    close();
-    setNotice(text);
-    list.reload();
-    // The button that was used may be gone, so keep the keyboard on the page.
-    document.getElementById("main").focus({ preventScroll: true });
-  }
 
   function saved({ emailed }, { full_name, role }) {
     if (open.person.role) return done(`Saved. ${full_name} is up to date.`);

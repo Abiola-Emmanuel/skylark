@@ -78,6 +78,19 @@ export async function deletePerson({ me, supabase, id }) {
   if (person.role)
     throw new Refusal(409, "Only a waiting account can be deleted. This person has been approved.");
 
+  // The database would refuse too, but Supabase does not pass on why.
+  const onlyCount = { count: "exact", head: true };
+  const used = await Promise.all([
+    supabase.from("grades").select("id", onlyCount).eq("student_id", person.id),
+    supabase.from("teaching").select("id", onlyCount).eq("teacher_id", person.id),
+  ]);
+  for (const { error } of used) if (error) throw error;
+  const [grades, teaching] = used;
+  if (grades.count)
+    throw new Refusal(409, "This person has grades, so the account cannot be deleted. They have no access.");
+  if (teaching.count)
+    throw new Refusal(409, "This person is still in Teaching. Choose another teacher there first.");
+
   const { error } = await supabaseAdmin().auth.admin.deleteUser(person.id);
   if (error) throw error;
 }

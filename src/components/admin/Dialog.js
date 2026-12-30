@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Button from "./Button";
 import Problem from "./Problem";
 import { useSave } from "@/lib/admin/api";
@@ -25,6 +26,39 @@ export default function Dialog({ title, onClose, children }) {
       </h2>
       {children}
     </dialog>
+  );
+}
+
+// A form in a dialog. send is [method, path]. check runs here first, and again on the server.
+// children takes the errors by field name and gives back the fields.
+export function FormDialog({ title, button = "Save", send, check, onDone, onClose, children }) {
+  const [wrong, setWrong] = useState({});
+  const { save, saving, message, errors } = useSave();
+
+  async function submit(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const input = Object.fromEntries(new FormData(form));
+    const found = check(input).errors;
+    setWrong(found);
+    const [first] = Object.keys(found);
+    if (first) form.elements[first]?.focus();
+    else if (await save(...send, input)) onDone(check(input).values);
+  }
+
+  return (
+    <Dialog title={title} onClose={onClose}>
+      <form noValidate onSubmit={submit} className="mt-6 grid gap-6">
+        {children({ ...errors, ...wrong })}
+        <Problem>{message}</Problem>
+        <div className="flex flex-wrap gap-3">
+          <Button onClick={closeDialog}>Cancel</Button>
+          <Button type="submit" look="main" busy={saving}>
+            {button}
+          </Button>
+        </div>
+      </form>
+    </Dialog>
   );
 }
 

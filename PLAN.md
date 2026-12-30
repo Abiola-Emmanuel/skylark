@@ -1,6 +1,6 @@
 # School website
 
-**Current phase:** 4, Foundation. Plan and royal blue design approved 2026-12-29. Milestone 1: steps 1 to 5 are done and checked. The site is live at https://skylark-delta.vercel.app, and `main` is the live branch. Step 5, the contact and visit forms, is live and tested. Step 6 is built and waiting for the user's check. Milestone 2: the database step is written and tested on a local database. The user has not confirmed running it on Supabase yet. The login pages (step 2) are built and tested against a pretend Supabase. Waiting for the user to change the Supabase settings and test with a real email. The admin area (step 4) is built and tested the same way. Waiting for the user to run its SQL and test it.
+**Current phase:** 4, Foundation. Plan and royal blue design approved 2026-12-29. Milestone 1: steps 1 to 5 are done and checked. The site is live at https://skylark-delta.vercel.app, and `main` is the live branch. Step 5, the contact and visit forms, is live and tested. Step 6 is built and waiting for the user's check. Milestone 2: the database step is written and tested on a local database. The user has not confirmed running it on Supabase yet. The login pages (step 2) are built and tested against a pretend Supabase. Waiting for the user to change the Supabase settings and test with a real email. The admin area (step 4) is built and tested the same way. Waiting for the user to run its SQL and test it. Milestone 3, step 1: the portal database and the admin pages that set it up are built, and tested on a local database with a pretend Supabase. File storage could only be tested by its rules, not with a real upload. Waiting for the user to run its SQL and test it.
 
 ## Goal
 1. Finish with a set of copy-and-paste feature folders ("parts") that make the next client gig faster.
@@ -48,6 +48,9 @@ A part is saved only after it works in the school site.
 ## Risky rules
 - A student sees only their own grades. Only the teacher of that class and subject can change them. The database enforces both.
 - A new account can see nothing but its own profile until the admin approves it. Nobody can choose their own role or class: anything the browser sends except the name is ignored.
+- Losing a role or a teaching job ends access at once, because the database reads both again for every request.
+- A grade belongs to the class where it was earned, also after the student moves. A subject, class or person that has grades cannot be deleted.
+- A note's file opens only for someone who can read the note. Both use the same rule.
 - The school always keeps an admin. An admin cannot remove their own admin role, and the database refuses to remove the last one.
 
 ## Not in this version
@@ -77,6 +80,12 @@ Each step is one prompt. Check it before starting the next.
 3. First admin: after signing up, run `supabase/first-admin.sql` with that person's email.
 4. The admin area: overview, people, visit requests and messages. Built. In the Supabase SQL editor, after step 1, run `supabase/migrations/20261230180000_admin_area.sql` once, then `supabase/tests/admin_area.sql`, which must say ALL PASS and keeps nothing.
 5. Check, then save the four parts.
+
+### Milestone 3 steps
+1. Database, and the admin pages Subjects, Teaching, Timetable, Announcements and School settings. Built. In the Supabase SQL editor, after milestone 2, run `supabase/migrations/20261231090000_portal.sql` once, then `supabase/tests/portal.sql`, which must say ALL PASS and keeps nothing.
+2. Teacher pages: enter and publish grades, upload notes, post announcements. Upload each file first, as `class_id/subject_id/random-uuid.pdf` in the bucket `notes`, then add the row in `notes`. To delete, remove the row first, then the file. Check on the server what the file really is, because storage only looks at the type the browser claims.
+3. Student pages: grades, subjects, timetable, notes, announcements. Links to files must live for a minute at most, because a link keeps working after someone loses access.
+4. Check, then save `file-upload` and `announcements`.
 
 ## Look
 - **Mood:** clean and professional. White space, big headings and large photos do the work. The only decoration is the big "Skylark" behind the students on Home.
@@ -109,7 +118,7 @@ Each step is one prompt. Check it before starting the next.
 | Book a visit | Ask for a date | 1 |
 | Log in, Sign up, Confirm email, Get a new link, Forgot password, Reset password | One page each | 2 |
 | Waiting for approval | Tell a new user what happens next | 2 |
-| Admin | Requests, messages and people. Classes and subjects come in milestone 3 | 2 |
+| Admin | Requests, messages and people. In milestone 3 also subjects, teaching, timetable, announcements and school settings | 2, 3 |
 | Student portal | Grades, subjects, timetable, notes, announcements | 3 |
 | Teacher portal | Enter grades, upload notes, post announcements | 3 |
 
@@ -119,18 +128,19 @@ Each step is one prompt. Check it before starting the next.
 | `visit_requests` | name, phone, email, date, class of interest, note, status | Saved by our server only. Admin reads, changes the status, and deletes |
 | `contact_messages` | name, email, message, handled or not | Saved by our server only. Admin reads, changes the handled mark, and deletes |
 | `form_sends` | keyed hash of the sender's address, time. Rows older than an hour are deleted at the next send | Our server only |
-| `profiles` | name, role, class, created date. Role is empty until approved. Only a student has a class, and must have one | Each person reads their own. Admin reads all, and sets name, role and class. Emails stay in `auth.users`: only an admin gets them, through the function `people()`. Milestone 3: teachers read students in their classes |
+| `profiles` | name, role, class, created date. Role is empty until approved. Only a student has a class, and must have one | Each person reads their own. Admin reads all, and sets name, role and class. Emails stay in `auth.users`: only an admin gets them, through the function `people()`. Teachers read the students in the classes they teach now |
 | `classes` | names, in order | Approved people read. Nobody changes them yet. Later: admin |
-| `subjects` (milestone 3) | names | Approved people read. Admin changes |
-| `teaching` | which teacher teaches which subject in which class | That teacher and admin read. Admin changes |
-| `grades` | student, subject, school year, term, test score (0 to 40), exam score (0 to 60) | Student reads own. That class and subject's teacher reads and changes. Admin reads |
-| `timetable` | class, day, time, subject | Approved people read. Admin changes |
-| `notes` | class, subject, title, file | Students in that class read. Their subject teacher adds and deletes |
-| `announcements` | title, text, class (empty means everyone), hidden or not | Approved people it is meant for read. Writer and admin change |
+| `subjects` | names | Students read those of their class and of their own published grades. Teachers read those they teach. Admin reads all and changes |
+| `teaching` | class, subject, teacher. One teacher for each subject in each class | That teacher and admin read. Admin changes |
+| `school_settings` | one row: school year and term now | Teachers and admin read. Admin changes |
+| `grades` | student, subject, class where it was earned, school year, term, test score (0 to 40), exam score (0 to 60), total (worked out), published or draft | Student reads own published ones. That class and subject's teacher reads and changes all, and deletes drafts. Admin reads |
+| `timetable` | class, day (Monday to Friday), period (1 to 8), subject, and its teacher (copied from `teaching` by the database) | Students of that class read. Teachers read their own lessons. Admin reads all and changes |
+| `notes` | class, subject, title, address of the file | Students in that class read. Their subject teacher adds, renames and deletes. Admin has no access |
+| `announcements` | title, text, class (empty means everyone), hidden or not, writer | Approved people it is meant for read, unless hidden. Teachers post to classes they teach and change their own. Admin does everything |
 
 - Every table has row level security on.
 - One grade per student, subject, school year and term. The database refuses a second one and any score out of range.
-- Note files sit in private storage and open through short-lived links.
+- Note files sit in the private storage bucket `notes`: PDF, Word, PowerPoint, JPG, PNG or WebP, 10 MB at most. They open through short-lived links.
 - A visit is a request, not a fixed slot. The school confirms by phone or email, so nothing can be double-booked.
 - Public forms are checked on the server, with a hidden trap field for bots and a limit on repeat sends.
 
@@ -139,7 +149,10 @@ Each step is one prompt. Check it before starting the next.
 |---|---|---|---|---|
 | Visit requests, messages | no | status only | no | yes |
 | People | no, they sign up | name, role, class | remove access | only while waiting |
-| Classes, subjects, teaching, timetable | yes | yes | no | only if nothing uses it |
+| Subjects, teaching | yes | yes | no | only if nothing uses it |
+| Timetable | yes | yes | no | yes |
+| School year and term | no | yes | no | no |
+| Classes | no, the six are fixed | no | no | no |
 | Announcements | yes | yes | yes | yes |
 
 Every new request and message also arrives by email.
@@ -165,6 +178,8 @@ Every new request and message also arrives by email.
 - **Input:** checked by `src/lib/forms/admin.js`, in the browser and again on the server.
 - **Answers:** 200 done, 400 unreadable, 401 not logged in, 403 not allowed, 404 not there, 405 wrong method, 409 changed by someone else or against a rule, 422 wrong input, 500 our fault. Every failure from our code is `{ message }`, plus `{ errors }` by field when the input is wrong. Nothing private is kept in a cache.
 - **Two admins at once:** a change is saved only if the person still has the role the admin saw.
+- **Clashes:** the database refuses them, and `changeOne` in `src/server/admin/rows.js` turns the name of the broken rule into plain words.
+- **New lists:** `useDone` and `FormDialog` in `src/components/admin` do the dialogs and the message after a change.
 - **Approval email:** `src/server/admin/approvedEmail.js`, sent from our Gmail account, not by Supabase. It looks like the files in `supabase/email-templates`, so change them together.
 
 ## Routes
@@ -174,6 +189,16 @@ Every new request and message also arrives by email.
 | `/api/admin/people` | GET | Admin | Lists people with a confirmed email. `tab` (waiting, student, teacher, admin), `search`, `page` |
 | `/api/admin/people/[id]` | PATCH | Admin | Approves, edits name, role and class, or removes access. Emails a person who is approved |
 | `/api/admin/people/[id]` | DELETE | Admin | Deletes an account that is still waiting |
+| `/api/admin/subjects` | GET, POST | Admin | Lists subjects from A to Z (`page`), or adds one |
+| `/api/admin/subjects/[id]` | PATCH, DELETE | Admin | Renames, or deletes one that nothing uses |
+| `/api/admin/teaching` | GET, POST | Admin | Lists the subjects and teachers of a class (`class_id`, `page`), or adds one |
+| `/api/admin/teaching/[id]` | PATCH, DELETE | Admin | Changes the teacher, or removes the subject from the class |
+| `/api/admin/timetable` | GET, POST | Admin | Reads the week of a class (`class_id`), or adds a lesson |
+| `/api/admin/timetable/[id]` | PATCH, DELETE | Admin | Changes the subject of a lesson, or takes it out |
+| `/api/admin/announcements` | GET, POST | Admin | Lists announcements, newest first (`page`), or posts one |
+| `/api/admin/announcements/[id]` | PATCH, DELETE | Admin | Edits, hides or shows (`hidden`), or deletes |
+| `/api/admin/settings` | GET, PATCH | Admin | Reads or changes the school year and term |
+| `/api/admin/choices` | GET | Admin | Classes, subjects and teachers for the forms |
 | `/api/admin/visits` | GET | Admin | Lists visit requests, newest first. `status`, `page` |
 | `/api/admin/visits/[id]` | PATCH | Admin | Changes the status |
 | `/api/admin/visits/[id]` | DELETE | Admin | Deletes the request |
@@ -191,6 +216,7 @@ Every new request and message also arrives by email.
 | `/api/visit` | POST | Everyone | Saves a visit request and emails the school |
 
 ## Changes
+- 2026-12-30: portal database and its admin pages. Different from the first plan: the timetable uses periods 1 to 8 instead of times, students no longer see every subject, and a grade keeps its class. An account that has grades or is still in Teaching cannot be deleted. No new packages.
 - 2026-12-30: admin area. All pages except admin moved into the folder `src/app/(site)`, so admin can have its own menu instead of the header and footer. Web addresses are the same. `src/proxy.js` now also sends visitors to Log in. The check "nobody can change a name" moved from the first SQL test to the new one, because admins can now. No new packages.
 - 2026-12-30: login pages. Adds one package, `@supabase/ssr`, and one page that was not planned, Get a new link. The first half of `handleForm.js` moved to `readForm.js` so the login forms can use it. All forms now also refuse anything sent from another website. Copy both files to the `visitor-forms` part in step 5.
 - 2026-12-30: roles are kept in `profiles`, not in a separate `admins` table as in the `admin-access` part. `is_admin()` works the same way. The server's secret key cannot read `profiles` or `classes`, because nothing needs it yet.

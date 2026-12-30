@@ -31,7 +31,7 @@ export default function Form({ form, button, success, className = "", children }
       </p>
       <button
         aria-disabled={status === "sending"}
-        className="button mt-8 w-full cursor-pointer bg-brand px-7 py-4 text-white hover:bg-brand-dark aria-disabled:cursor-default aria-disabled:bg-ink-soft sm:w-auto"
+        className="button mt-8 w-full cursor-pointer bg-brand px-7 py-4 text-white outline-brand hover:bg-brand-dark aria-disabled:cursor-default aria-disabled:bg-ink-soft sm:w-auto"
       >
         {status === "sending" ? "Sending..." : button}
       </button>

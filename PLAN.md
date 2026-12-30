@@ -71,16 +71,19 @@ Each step is one prompt. Check it before starting the next.
 6. Phone, keyboard and reduced motion check. Save the finished parts.
 
 ## Look
-- **Mood:** clean and professional. White space, thin lines, and real photos do the work. No decoration.
+- **Mood:** clean and professional. White space, big headings and large photos do the work. The only decoration is the big "Skylark" behind the students on Home.
+- **Home** follows `design/home-preview.html`, approved by the user. Its sections use the full width of the screen.
+- **Other pages** match Home: the same side margins, big headings, colours and movement. Each starts with a very big heading and a short sentence at the lower right. About, Academics and Admissions also have a wide photo under the heading. The header and footer keep their normal width.
+- **Gallery** is an uneven grid of the nine photos in rows. The rows, sizes and crops are listed in `src/app/gallery/page.js`. The cutout of the students is never shown there.
 - **Colours:** white and royal blue, with a very pale blue behind some sections. Main buttons are royal blue. Red only for form errors.
-- **Fonts:** Source Serif 4 for headings, Public Sans for text.
-- **Design files:** `design/opengraph.html` is the link preview picture. `design/photo-sources.md` lists where each photo came from. The other files in `design` show older designs. `design/old-cloth-look.tgz` holds the whole adire cloth version.
-- **Drawing:** the school building above the footer. It does not move.
-- **Motion:** only colour changes on hover, and questions that open smoothly.
-- **Photos** are in full colour, from Unsplash. Replace them with the school's own for a real client.
+- **Fonts:** Bricolage Grotesque for headings, Public Sans for text. Source Serif 4 only for the logo words "Skylark College" in the header and footer.
+- **Design files:** `design/home-preview.html` is the approved Home page. `design/opengraph.html` is the link preview picture. `design/photo-sources.md` lists where each photo came from. The other files in `design` show older designs. `design/old-cloth-look.tgz` holds the whole adire cloth version.
+- **Drawing:** the school building above the footer, on every page with the visit banner. Home has a photo panel instead. The drawing does not move.
+- **Motion:** colour changes on hover, and questions that open smoothly. Pages also move as you scroll, with CSS only (the last block of `globals.css`). On Home the name sinks behind the students, the welcome words darken, the library and art photos uncover, the basketball photo grows, and the line in How to join draws itself (on Admissions too). On the other pages the photo under the heading opens from the side margins to the full width, and the photos in About and Gallery uncover as on Home. With reduced motion on, or in a browser without scroll movement, everything shows without moving.
+- **Photos** are in full colour. They are all AI-made pictures, not real students, and are listed once in `src/content/photos.js`. Replace them with the school's own for a real client.
 - **Numbers** must be true of the site: 6 classes, 3 senior departments, 3 terms. No invented ratings or reviews.
-- **Wording:** plain, professional school English, like real Nigerian school sites. No clever or unusual phrases.
-- **Home sections, in order:** hero, welcome (mission, vision), why choose us, academics, life at school, news and events, how to join, questions, book a visit, footer.
+- **Wording:** plain, professional school English, like real Nigerian school sites. No clever or unusual phrases. The approved Home preview sets the words on Home.
+- **Home sections, in order:** hero, welcome words, library and art photos, academics, basketball photo, news ("This term"), how to join, questions, visit panel, footer.
 - Colours, corner sizes and fonts are named once in one theme file, so a new client means changing that file.
 - Rejected: the adire cloth design. The user wants white and royal blue, clean and professional.
 - Rejected: the bright orange, purple and yellow design with the student on a pencil (`design/old-playful.png`). Too childish for a secondary school.
@@ -138,6 +141,8 @@ In milestone 1 there is no admin page yet: requests arrive by email and can be s
 - Sender: a separate Gmail account with an app password, for practice only. Steps are in the `supabase-login` README.
 
 ## Changes
+- 2026-12-29: all other pages restyled to match Home. Asked for by the user. Wording and forms work as before. One photo list, four new AI-made photos, a new link preview picture, and the Unsplash photos are gone. No new packages.
+- 2026-12-29: new Home page, built from `design/home-preview.html`. Asked for by the user. New heading font on every page, six AI-made photos, and movement on scroll. The facts strip, "Why choose us" and the visit banner are gone from Home only. No new packages.
 - 2026-12-29: white and royal blue again, instead of the adire cloth. Asked for by the user. The cloth, stencil font, motifs and page animations are gone. New hero heading and Unsplash photos. Forms work as before. No new packages.
 - 2026-12-29: new look, indigo cloth instead of royal blue. Asked for by the user, with free choice of style. Only the look changed: wording, forms and pages work as before. No new packages.
 - 2026-12-29: the four planned form parts (`supabase-connection`, `send-email`, `contact-form`, `booking-form`) became one folder, `visitor-forms`, because the forms need all four together. One copy is enough.

@@ -12,29 +12,34 @@ const aims = [
   },
 ];
 
-export default function Welcome({ title = "Welcome to Skylark College" }) {
+export default function Welcome() {
   return (
     <section
       id="welcome"
-      className="page-width section-space grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16"
+      className="grid gap-x-[6vw] gap-y-12 py-[clamp(5rem,8vw,7.5rem)] text-lg min-[900px]:grid-cols-2"
     >
       <Photo
-        {...photos.students}
-        sizes="(min-width: 1440px) 608px, (min-width: 1024px) 45vw, 100vw"
-        className="aspect-4/3"
+        {...photos.teacher}
+        sizes="(max-width: 900px) 120vw, 94vw"
+        className="aspect-square max-[900px]:mr-5 min-[900px]:aspect-4/5"
+        crop="uncover object-[72%_50%]"
       />
-      <div>
-        <h2 className="font-heading text-title">{title}</h2>
-        <p className="mt-5 text-lg text-ink-soft">
-          We provide a well-rounded education that prepares students for WAEC,
-          NECO, university and life after school. Our students are taught to
-          think clearly, work hard and treat others with respect.
-        </p>
-        <div className="mt-8 grid gap-6 border-t border-rule pt-8 sm:grid-cols-2 sm:gap-8">
+      <div className="flex flex-col justify-between gap-14 px-side min-[900px]:pl-0">
+        <div>
+          <h2 className="headline text-[clamp(2.5rem,6vw,5.5rem)]">
+            Who we are
+          </h2>
+          <p className="mt-8 max-w-[34em]">
+            We provide a well-rounded education that prepares students for WAEC,
+            NECO, university and life after school. Our students are taught to
+            think clearly, work hard and treat others with respect.
+          </p>
+        </div>
+        <div className="grid gap-10">
           {aims.map(({ title, text }) => (
-            <div key={title}>
-              <h3 className="font-heading text-subtitle">{title}</h3>
-              <p className="mt-2 text-ink-soft">{text}</p>
+            <div key={title} className="border-t border-rule pt-6">
+              <h3 className="headline mb-3 text-[2.5rem]">{title}</h3>
+              <p className="max-w-[28em]">{text}</p>
             </div>
           ))}
         </div>

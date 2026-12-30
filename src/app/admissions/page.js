@@ -3,6 +3,7 @@ import PageHeader from "@/components/PageHeader";
 import Questions from "@/components/Questions";
 import VisitBanner from "@/components/VisitBanner";
 import WhatToBring from "@/components/WhatToBring";
+import { photos } from "@/content/photos";
 
 export const metadata = {
   title: "Admissions",
@@ -13,7 +14,11 @@ export const metadata = {
 export default function Admissions() {
   return (
     <>
-      <PageHeader {...metadata} />
+      <PageHeader
+        {...metadata}
+        photo={photos.classroom}
+        crop="object-[50%_40%]"
+      />
       <HowToJoin />
       <WhatToBring />
       <Questions />

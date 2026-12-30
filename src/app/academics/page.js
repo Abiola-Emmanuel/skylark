@@ -3,6 +3,7 @@ import Exams from "@/components/Exams";
 import PageHeader from "@/components/PageHeader";
 import SchoolYear from "@/components/SchoolYear";
 import VisitBanner from "@/components/VisitBanner";
+import { photos } from "@/content/photos";
 
 export const metadata = {
   title: "Academics",
@@ -13,8 +14,12 @@ export const metadata = {
 export default function AcademicsPage() {
   return (
     <>
-      <PageHeader {...metadata} />
-      <Academics title="Our subjects" />
+      <PageHeader
+        {...metadata}
+        photo={photos.science}
+        crop="object-[50%_30%]"
+      />
+      <Academics />
       <SchoolYear />
       <Exams />
       <VisitBanner />

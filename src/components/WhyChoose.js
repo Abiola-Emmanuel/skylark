@@ -19,18 +19,19 @@ const reasons = [
 
 export default function WhyChoose() {
   return (
-    <section id="why-choose-us" className="bg-tint">
-      <div className="page-width section-space grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
-        <h2 className="font-heading text-title">Why choose Skylark</h2>
-        <ul className="grid gap-x-12 gap-y-8 sm:grid-cols-2">
-          {reasons.map(({ title, text }) => (
-            <li key={title} className="border-t border-rule pt-6">
-              <h3 className="font-heading text-subtitle">{title}</h3>
-              <p className="mt-2 text-lg text-ink-soft">{text}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
+    // The line keeps this apart from the visit banner, which is blue too.
+    <section id="why-choose-us" className="wide-section border-b border-brand-pale bg-brand text-lg text-white">
+      <h2 className="headline mb-18 max-w-[7em] text-[clamp(3rem,9vw,8.5rem)] leading-[0.9]">
+        Why choose Skylark
+      </h2>
+      <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,17.5rem),1fr))] gap-10">
+        {reasons.map(({ title, text }) => (
+          <li key={title}>
+            <h3 className="headline mb-3 text-[2rem]">{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

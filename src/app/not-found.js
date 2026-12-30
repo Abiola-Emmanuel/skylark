@@ -10,8 +10,8 @@ export default function NotFound() {
   return (
     <>
       <PageHeader {...metadata} />
-      <div className="page-width flex section-space">
-        <ButtonLink href="/" variant="header">
+      <div className="flex px-side pb-[clamp(5rem,8vw,7.5rem)]">
+        <ButtonLink href="/" variant="main">
           Back to Home
         </ButtonLink>
       </div>

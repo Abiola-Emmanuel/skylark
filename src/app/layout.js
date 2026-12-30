@@ -1,8 +1,16 @@
-import { Public_Sans, Source_Serif_4 } from "next/font/google";
+import { Bricolage_Grotesque, Public_Sans, Source_Serif_4 } from "next/font/google";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import "./globals.css";
 
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin"],
+  // Big headings use the tighter letter shapes made for big sizes.
+  axes: ["opsz"],
+});
+
+// Only for the logo words.
 const sourceSerif = Source_Serif_4({
   variable: "--font-source-serif",
   subsets: ["latin"],
@@ -27,7 +35,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${sourceSerif.variable} ${publicSans.variable} antialiased`}
+      className={`${bricolage.variable} ${sourceSerif.variable} ${publicSans.variable} antialiased`}
     >
       <body className="flex min-h-dvh flex-col bg-white font-sans text-ink">
         <a

@@ -1,27 +1,25 @@
-import Academics from "@/components/Academics";
-import Facts from "@/components/Facts";
-import Hero from "@/components/Hero";
+import Hero from "@/components/home/Hero";
+import LifePhotos from "@/components/home/LifePhotos";
+import Sport from "@/components/home/Sport";
+import Subjects from "@/components/home/Subjects";
+import ThisTerm from "@/components/home/ThisTerm";
+import VisitPanel from "@/components/home/VisitPanel";
+import WelcomeWords from "@/components/home/WelcomeWords";
 import HowToJoin from "@/components/HowToJoin";
-import Life from "@/components/Life";
-import News from "@/components/News";
 import Questions from "@/components/Questions";
-import VisitBanner from "@/components/VisitBanner";
-import Welcome from "@/components/Welcome";
-import WhyChoose from "@/components/WhyChoose";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <Facts />
-      <Welcome />
-      <WhyChoose />
-      <Academics />
-      <Life />
-      <News />
+      <WelcomeWords />
+      <LifePhotos />
+      <Subjects />
+      <Sport />
+      <ThisTerm />
       <HowToJoin />
       <Questions />
-      <VisitBanner />
+      <VisitPanel />
     </>
   );
 }

@@ -1,6 +1,7 @@
 const takeFocus = (element) => element?.focus();
 
 // The look around a form's fields. "form" is what useForm gives back.
+// Forms that open another page when they succeed, like Log in, have no "success".
 export default function Form({ form, button, success, className = "", children }) {
   const { status, message, onSubmit } = form;
 
@@ -13,7 +14,7 @@ export default function Form({ form, button, success, className = "", children }
         className={`rounded-panel border border-rule bg-tint p-6 outline-none md:p-10 ${className}`}
       >
         <h2 className="font-heading text-subtitle">{success.title}</h2>
-        <p className="mt-2 text-lg text-ink-soft">{success.text}</p>
+        <div className="mt-2 text-lg text-ink-soft">{success.text}</div>
       </div>
     );
 
@@ -22,10 +23,12 @@ export default function Form({ form, button, success, className = "", children }
     <form method="post" noValidate onSubmit={onSubmit} className={className}>
       <div className="grid gap-6 sm:grid-cols-2">{children}</div>
       {/* Trap for bots. The server throws away anything sent with this filled in. */}
-      <div className="sr-only" aria-hidden="true">
-        <label htmlFor="subject">Leave this empty</label>
-        <input id="subject" name="subject" tabIndex={-1} autoComplete="off" />
-      </div>
+      {success && (
+        <div className="sr-only" aria-hidden="true">
+          <label htmlFor="subject">Leave this empty</label>
+          <input id="subject" name="subject" tabIndex={-1} autoComplete="off" />
+        </div>
+      )}
       <p role="alert" className="mt-6 rounded-control border border-alert p-4 font-medium text-alert empty:hidden">
         {message}
       </p>

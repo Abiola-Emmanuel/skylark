@@ -1,6 +1,6 @@
 # School website
 
-**Current phase:** 4, Foundation. Plan and royal blue design approved 2026-12-29. Milestone 1: steps 1 to 5 are done and checked. The site is live at https://skylark-delta.vercel.app, and `main` is the live branch. Step 5, the contact and visit forms, is live and tested. Step 6 is built and waiting for the user's check. Milestone 2: the database step is written and tested on a local database. The user has not run it on Supabase yet.
+**Current phase:** 4, Foundation. Plan and royal blue design approved 2026-12-29. Milestone 1: steps 1 to 5 are done and checked. The site is live at https://skylark-delta.vercel.app, and `main` is the live branch. Step 5, the contact and visit forms, is live and tested. Step 6 is built and waiting for the user's check. Milestone 2: the database step is written and tested on a local database. The user has not confirmed running it on Supabase yet. The login pages (step 2) are built and tested against a pretend Supabase. Waiting for the user to change the Supabase settings and test with a real email.
 
 ## Goal
 1. Finish with a set of copy-and-paste feature folders ("parts") that make the next client gig faster.
@@ -73,9 +73,9 @@ Each step is one prompt. Check it before starting the next.
 
 ### Milestone 2 steps
 1. Database: classes, profiles, roles and approval. In the Supabase SQL editor, run `supabase/migrations/20261230120000_accounts_and_roles.sql` once, then `supabase/tests/accounts_and_roles.sql`, which must say ALL PASS and keeps nothing.
-2. Sign-up, login and password reset pages, with emails. The sign-up form sends the name as `full_name`.
+2. Sign-up, login, password reset, waiting, and empty Portal and Admin pages. Built. The sign-up form sends the name as `full_name`.
 3. First admin: after signing up, run `supabase/first-admin.sql` with that person's email.
-4. Waiting for approval page, and the admin's people page.
+4. The admin's people page.
 5. Check, then save the four parts.
 
 ## Look
@@ -107,7 +107,7 @@ Each step is one prompt. Check it before starting the next.
 | Gallery | Show school life in pictures | 1 |
 | Contact | Send a message | 1 |
 | Book a visit | Ask for a date | 1 |
-| Log in, Sign up, Forgot password, Reset password | One page each | 2 |
+| Log in, Sign up, Confirm email, Get a new link, Forgot password, Reset password | One page each | 2 |
 | Waiting for approval | Tell a new user what happens next | 2 |
 | Admin | Requests, messages, people, classes, subjects | 2 |
 | Student portal | Grades, subjects, timetable, notes, announcements | 3 |
@@ -149,7 +149,17 @@ In milestone 1 there is no admin page yet: requests arrive by email and can be s
 - To users: confirm your email, reset your password, your account is approved.
 - Sender: a separate Gmail account with an app password, for practice only. Steps are in the `supabase-login` README.
 
+## Login rules
+- The logic is in `src/lib/auth` and `src/lib/forms/account.js`. The pages only show it.
+- Every private page starts with `requirePerson("/portal")`, or `/admin` or `/waiting`. It asks Supabase who the person is and reads their role. `src/proxy.js` only renews the login and protects nothing.
+- After login: no role goes to `/waiting`, student and teacher to `/portal`, admin to `/admin`. The server picks the page from this fixed list, never from the web address.
+- Emailed links open a page. Only its button uses the link up.
+- Sign-up, new link and forgot password answer before asking Supabase, so neither the words nor the speed show whether an email has an account. If an email fails to send, only the server log says so.
+- Limits are 20 an hour from one address, counted apart for sign-up, new link, forgot password and login. Login also counts each email apart, because a whole school can share one address.
+- A password reset logs out every device, also the one used for the reset.
+
 ## Changes
+- 2026-12-30: login pages. Adds one package, `@supabase/ssr`, and one page that was not planned, Get a new link. The first half of `handleForm.js` moved to `readForm.js` so the login forms can use it. All forms now also refuse anything sent from another website. Copy both files to the `visitor-forms` part in step 5.
 - 2026-12-30: roles are kept in `profiles`, not in a separate `admins` table as in the `admin-access` part. `is_admin()` works the same way. The server's secret key cannot read `profiles` or `classes`, because nothing needs it yet.
 - 2026-12-29: all other pages restyled to match Home. Asked for by the user. Wording and forms work as before. One photo list, four new AI-made photos, a new link preview picture, and the Unsplash photos are gone. No new packages.
 - 2026-12-29: new Home page, built from `design/home-preview.html`. Asked for by the user. New heading font on every page, six AI-made photos, and movement on scroll. The facts strip, "Why choose us" and the visit banner are gone from Home only. No new packages.

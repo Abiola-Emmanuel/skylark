@@ -8,10 +8,10 @@ export const buttonStyle = (look) =>
   `button inline-block cursor-pointer border px-4 py-2 outline-brand aria-disabled:cursor-default aria-disabled:opacity-60 ${looks[look]}`;
 
 // While busy it stays in place for the keyboard. useSave ignores a second click.
-export default function Button({ look = "plain", busy, children, ...props }) {
+export default function Button({ look = "plain", busy, busyText = "Saving...", children, ...props }) {
   return (
     <button type="button" aria-disabled={busy || undefined} {...props} className={buttonStyle(look)}>
-      {busy ? "Saving..." : children}
+      {busy ? busyText : children}
     </button>
   );
 }

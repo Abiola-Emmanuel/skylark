@@ -64,14 +64,14 @@ select set_config('storage.allow_delete_query', 'true', true);
 insert into auth.users (id, email, email_confirmed_at, raw_user_meta_data)
 select ('00000000-0000-4000-a000-00000000000' || n)::uuid, 'fake' || n || '@skylark-test.invalid', now(),
   jsonb_build_object('full_name', 'Fake ' || n)
-from unnest(string_to_array('1,2,3,4,5,6,7,8,9,a,b', ',')) n;
+from unnest(string_to_array('1,2,3,4,5,6,7,8,9,a,b,c', ',')) n;
 
 -- Two fake classes and four fake subjects, so real ones never get in the way.
 insert into public.classes (id, name) values (901, 'Fake class A'), (902, 'Fake class B');
 insert into public.subjects (id, name) overriding system value values
   (900001, 'Fake Maths'), (900002, 'Fake English'), (900003, 'Fake Art'), (900004, 'Fake unused');
 
-update public.profiles set role = 'student', class_id = 901 where id in ('00000000-0000-4000-a000-000000000002', '00000000-0000-4000-a000-000000000009');
+update public.profiles set role = 'student', class_id = 901 where id in ('00000000-0000-4000-a000-000000000002', '00000000-0000-4000-a000-000000000009', '00000000-0000-4000-a000-00000000000c');
 update public.profiles set role = 'student', class_id = 902 where id in ('00000000-0000-4000-a000-000000000007', '00000000-0000-4000-a000-000000000008');
 update public.profiles set role = 'teacher'
   where id in ('00000000-0000-4000-a000-000000000003', '00000000-0000-4000-a000-000000000005', '00000000-0000-4000-a000-000000000006', '00000000-0000-4000-a000-00000000000a', '00000000-0000-4000-a000-00000000000b');
@@ -83,11 +83,14 @@ insert into public.teaching (id, class_id, subject_id, teacher_id) overriding sy
   (900003, 902, 900001, '00000000-0000-4000-a000-000000000006'),
   (900004, 902, 900003, '00000000-0000-4000-a000-00000000000a');
 
+-- Teachers change grades of this term only, so set it. The real one comes back at the end.
+update public.school_settings set school_year = '2026/2027', term = 1;
+
 insert into public.grades (id, student_id, subject_id, class_id, school_year, term, test, exam, published)
 overriding system value values
   (900001, '00000000-0000-4000-a000-000000000002', 900001, 901, '2026/2027', 1, 30, 50, true),
   (900002, '00000000-0000-4000-a000-000000000002', 900002, 901, '2026/2027', 1, 20, 40, false),
-  (900003, '00000000-0000-4000-a000-000000000002', 900001, 901, '2026/2027', 2, 25, null, false),
+  (900003, '00000000-0000-4000-a000-00000000000c', 900001, 901, '2026/2027', 1, 25, null, false),
   (900004, '00000000-0000-4000-a000-000000000007', 900001, 902, '2026/2027', 1, 10, 20, true),
   (900005, '00000000-0000-4000-a000-000000000008', 900003, 902, '2025/2026', 3, 35, 55, true),
   (900006, '00000000-0000-4000-a000-000000000009', 900001, 901, '2026/2027', 1, 15, 25, true);
@@ -219,7 +222,7 @@ with checks (who, tries_to, command, expected) as (
       $$insert into public.grades (student_id, subject_id, class_id, school_year, term) values ('00000000-0000-4000-a000-000000000002', 900001, 901, '2026-2027', 3)$$, '23514'),
     ('teacher', 'add a grade in school year abcd',
       $$insert into public.grades (student_id, subject_id, class_id, school_year, term) values ('00000000-0000-4000-a000-000000000002', 900001, 901, 'abcd', 3)$$, '23514'),
-    ('teacher', 'add a grade in term 4',
+    ('database owner', 'add a grade in term 4',
       $$insert into public.grades (student_id, subject_id, class_id, school_year, term) values ('00000000-0000-4000-a000-000000000002', 900001, 901, '2026/2027', 4)$$, '23514'),
     ('teacher', 'make a note that points at another class''s file',
       $$insert into public.notes (class_id, subject_id, title, file_path) values (901, 900001, 'Fake', '902/900003/00000000-0000-4000-b000-000000000004.pdf')$$, '23514'),
@@ -281,9 +284,9 @@ with checks (who, tries_to, command, expected) as (
   from (values
     ('waiting', '1'),
     ('student', '2'),
-    ('teacher', '2,3,8'),
-    ('admin', '1,2,3,4,5,6,7,8,9,a,b'),
-    ('teacher of another subject', '2,5,8'),
+    ('teacher', '2,3,8,c'),
+    ('admin', '1,2,3,4,5,6,7,8,9,a,b,c'),
+    ('teacher of another subject', '2,5,8,c'),
     ('teacher of another class', '6,7'),
     ('student in another class', '7'),
     ('student who moved', '8'),

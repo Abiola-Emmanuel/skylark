@@ -3,20 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const links = [
-  { href: "/admin", label: "Overview" },
-  { href: "/admin/people", label: "People" },
-  { href: "/admin/subjects", label: "Subjects" },
-  { href: "/admin/teaching", label: "Teaching" },
-  { href: "/admin/timetable", label: "Timetable" },
-  { href: "/admin/announcements", label: "Announcements" },
-  { href: "/admin/visits", label: "Visits" },
-  { href: "/admin/messages", label: "Messages" },
-  { href: "/admin/settings", label: "School settings" },
-];
-
-// A side menu on a computer, three short rows on a phone.
-export default function Menu() {
+// A side menu on a computer, a few short rows on a phone. For the admin area and the portal.
+export default function Menu({ name, links }) {
   const page = usePathname();
 
   return (
@@ -25,7 +13,7 @@ export default function Menu() {
         Skylark College
       </Link>
 
-      <nav aria-label="Admin" className="order-last -mx-3 mt-3 w-[calc(100%+1.5rem)] lg:order-none lg:mx-0 lg:mt-10 lg:mb-auto lg:w-auto">
+      <nav aria-label={name} className="order-last -mx-3 mt-3 w-[calc(100%+1.5rem)] lg:order-none lg:mx-0 lg:mt-10 lg:mb-auto lg:w-auto">
         <ul className="flex flex-wrap lg:flex-col lg:gap-1">
           {links.map(({ href, label }) => (
             <li key={href}>

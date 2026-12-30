@@ -28,7 +28,7 @@ export default function Field({
         name={name}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy || undefined}
-        className={`mt-2 block w-full min-w-0 rounded-control border border-ink-soft bg-white px-4 text-lg transition-colors hover:border-brand focus:border-brand focus:outline-2 focus:-outline-offset-1 focus:outline-brand aria-invalid:border-alert ${Control === "textarea" ? "py-3" : "h-13"}`}
+        className={`mt-2 block w-full min-w-0 rounded-control border border-ink-soft bg-white px-4 text-lg transition-colors hover:border-brand focus:border-brand focus:outline-2 focus:-outline-offset-1 focus:outline-brand aria-invalid:border-alert file:mr-4 file:h-full file:cursor-pointer file:font-semibold file:text-brand ${Control === "textarea" ? "py-3" : "h-13"}`}
         {...props}
       />
       {error && (

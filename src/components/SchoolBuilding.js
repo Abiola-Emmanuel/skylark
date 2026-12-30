@@ -134,7 +134,7 @@ export default function SchoolBuilding() {
         <Tree x={942} size={0.55} />
       </g>
       {/* Wider than the drawing, so the ground reaches the edges of big screens. */}
-      <Box x={-2000} y={500} width={5440} height={45} className={dark} />
+      <Box x={-4000} y={500} width={9440} height={45} className={dark} />
       <path d="M640 500 560 540M800 500 880 540" />
     </svg>
   );

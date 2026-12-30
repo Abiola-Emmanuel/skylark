@@ -63,7 +63,7 @@ export function FormDialog({ title, button = "Save", send, check, onDone, onClos
 }
 
 // Asks once more before something that is hard to undo. change is what useSave's save() takes.
-export function ConfirmDialog({ title, children, button, change, onDone, onClose }) {
+export function ConfirmDialog({ title, children, button, look = "danger", change, onDone, onClose }) {
   const { save, saving, message } = useSave();
 
   async function confirm() {
@@ -76,7 +76,7 @@ export function ConfirmDialog({ title, children, button, change, onDone, onClose
       <Problem>{message}</Problem>
       <div className="mt-6 flex flex-wrap gap-3">
         <Button onClick={closeDialog}>Cancel</Button>
-        <Button look="danger" busy={saving} onClick={confirm}>
+        <Button look={look} busy={saving} onClick={confirm}>
           {button}
         </Button>
       </div>

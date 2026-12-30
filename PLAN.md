@@ -1,6 +1,6 @@
 # School website
 
-**Current phase:** 4, Foundation. Plan and royal blue design approved 2026-12-29. Milestone 1: steps 1 to 5 are done and checked. The site is live at https://skylark-delta.vercel.app, and `main` is the live branch. Step 5, the contact and visit forms, is live and tested. Step 6 is built and waiting for the user's check.
+**Current phase:** 4, Foundation. Plan and royal blue design approved 2026-12-29. Milestone 1: steps 1 to 5 are done and checked. The site is live at https://skylark-delta.vercel.app, and `main` is the live branch. Step 5, the contact and visit forms, is live and tested. Step 6 is built and waiting for the user's check. Milestone 2: the database step is written and tested on a local database. The user has not run it on Supabase yet.
 
 ## Goal
 1. Finish with a set of copy-and-paste feature folders ("parts") that make the next client gig faster.
@@ -47,7 +47,8 @@ A part is saved only after it works in the school site.
 
 ## Risky rules
 - A student sees only their own grades. Only the teacher of that class and subject can change them. The database enforces both.
-- A new account can see nothing until the admin approves it. Nobody can choose their own role.
+- A new account can see nothing but its own profile until the admin approves it. Nobody can choose their own role or class: anything the browser sends except the name is ignored.
+- The school always keeps an admin. An admin cannot remove their own admin role, and the database refuses to remove the last one.
 
 ## Not in this version
 - Online admission form: parents can only book a visit or send a message.
@@ -69,6 +70,13 @@ Each step is one prompt. Check it before starting the next.
 4. About, Academics, Admissions, Gallery, News.
 5. Supabase project and connection, then the contact and visit forms with emails.
 6. Phone, keyboard and reduced motion check. Save the finished parts.
+
+### Milestone 2 steps
+1. Database: classes, profiles, roles and approval. In the Supabase SQL editor, run `supabase/migrations/20261230120000_accounts_and_roles.sql` once, then `supabase/tests/accounts_and_roles.sql`, which must say ALL PASS and keeps nothing.
+2. Sign-up, login and password reset pages, with emails. The sign-up form sends the name as `full_name`.
+3. First admin: after signing up, run `supabase/first-admin.sql` with that person's email.
+4. Waiting for approval page, and the admin's people page.
+5. Check, then save the four parts.
 
 ## Look
 - **Mood:** clean and professional. White space, big headings and large photos do the work. The only decoration is the big "Skylark" behind the students on Home.
@@ -111,8 +119,9 @@ Each step is one prompt. Check it before starting the next.
 | `visit_requests` | name, phone, email, date, class of interest, note, status | Saved by our server only. Admin reads and updates |
 | `contact_messages` | name, email, message, handled or not | Saved by our server only. Admin reads and updates |
 | `form_sends` | keyed hash of the sender's address, time. Rows older than an hour are deleted at the next send | Our server only |
-| `profiles` | name, role, class. Role is empty until approved | Each person reads their own. Teachers read students in their classes. Only admin sets role and class |
-| `classes`, `subjects` | names | Approved people read. Admin changes |
+| `profiles` | name, role, class, created date. Role is empty until approved. Only a student has a class, and must have one | Each person reads their own. Admin reads all, and sets role and class. Nobody changes names yet. Milestone 3: teachers read students in their classes |
+| `classes` | names, in order | Approved people read. Nobody changes them yet. Later: admin |
+| `subjects` (milestone 3) | names | Approved people read. Admin changes |
 | `teaching` | which teacher teaches which subject in which class | That teacher and admin read. Admin changes |
 | `grades` | student, subject, school year, term, test score (0 to 40), exam score (0 to 60) | Student reads own. That class and subject's teacher reads and changes. Admin reads |
 | `timetable` | class, day, time, subject | Approved people read. Admin changes |
@@ -141,6 +150,7 @@ In milestone 1 there is no admin page yet: requests arrive by email and can be s
 - Sender: a separate Gmail account with an app password, for practice only. Steps are in the `supabase-login` README.
 
 ## Changes
+- 2026-12-30: roles are kept in `profiles`, not in a separate `admins` table as in the `admin-access` part. `is_admin()` works the same way. The server's secret key cannot read `profiles` or `classes`, because nothing needs it yet.
 - 2026-12-29: all other pages restyled to match Home. Asked for by the user. Wording and forms work as before. One photo list, four new AI-made photos, a new link preview picture, and the Unsplash photos are gone. No new packages.
 - 2026-12-29: new Home page, built from `design/home-preview.html`. Asked for by the user. New heading font on every page, six AI-made photos, and movement on scroll. The facts strip, "Why choose us" and the visit banner are gone from Home only. No new packages.
 - 2026-12-29: white and royal blue again, instead of the adire cloth. Asked for by the user. The cloth, stencil font, motifs and page animations are gone. New hero heading and Unsplash photos. Forms work as before. No new packages.

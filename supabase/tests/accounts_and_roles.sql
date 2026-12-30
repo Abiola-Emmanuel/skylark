@@ -164,7 +164,6 @@ with checks (who, tries_to, command, expected) as (
   select person, tries_to, command, '42501'
   from (values ('visitor'), ('waiting'), ('student'), ('teacher'), ('admin')) people (person),
     (values
-      ('change a name', $$update public.profiles set full_name = 'Changed'$$),
       ('add a profile', 'insert into public.profiles (id) values (gen_random_uuid())'),
       ('delete a profile', 'delete from public.profiles'),
       ('empty the profiles table', 'truncate public.profiles'),

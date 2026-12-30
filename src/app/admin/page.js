@@ -1,19 +1,13 @@
-import LogOutButton from "@/components/account/LogOutButton";
-import PageHeader from "@/components/PageHeader";
+import Overview from "@/components/admin/Overview";
 import { requirePerson } from "@/lib/auth/person";
 
-export const metadata = { title: "Admin" };
+export const metadata = { title: "Overview" };
 
 // Nothing is sent until we know who is asking.
 export const instant = false;
 
-export default async function Admin() {
+export default async function OverviewPage() {
   await requirePerson("/admin");
 
-  return (
-    <>
-      <PageHeader {...metadata} />
-      <LogOutButton />
-    </>
-  );
+  return <Overview title={metadata.title} />;
 }

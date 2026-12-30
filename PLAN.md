@@ -1,6 +1,6 @@
 # School website
 
-**Current phase:** 4, Foundation. Plan and royal blue design approved 2026-12-29. Milestone 1: steps 1 to 5 are done and checked. The site is live at https://skylark-delta.vercel.app, and `main` is the live branch. Step 5, the contact and visit forms, is live and tested. Step 6 is built and waiting for the user's check. Milestone 2: the database step is written and tested on a local database. The user has not confirmed running it on Supabase yet. The login pages (step 2) are built and tested against a pretend Supabase. Waiting for the user to change the Supabase settings and test with a real email.
+**Current phase:** 4, Foundation. Plan and royal blue design approved 2026-12-29. Milestone 1: steps 1 to 5 are done and checked. The site is live at https://skylark-delta.vercel.app, and `main` is the live branch. Step 5, the contact and visit forms, is live and tested. Step 6 is built and waiting for the user's check. Milestone 2: the database step is written and tested on a local database. The user has not confirmed running it on Supabase yet. The login pages (step 2) are built and tested against a pretend Supabase. Waiting for the user to change the Supabase settings and test with a real email. The admin area (step 4) is built and tested the same way. Waiting for the user to run its SQL and test it.
 
 ## Goal
 1. Finish with a set of copy-and-paste feature folders ("parts") that make the next client gig faster.
@@ -75,14 +75,14 @@ Each step is one prompt. Check it before starting the next.
 1. Database: classes, profiles, roles and approval. In the Supabase SQL editor, run `supabase/migrations/20261230120000_accounts_and_roles.sql` once, then `supabase/tests/accounts_and_roles.sql`, which must say ALL PASS and keeps nothing.
 2. Sign-up, login, password reset, waiting, and empty Portal and Admin pages. Built. The sign-up form sends the name as `full_name`.
 3. First admin: after signing up, run `supabase/first-admin.sql` with that person's email.
-4. The admin's people page.
+4. The admin area: overview, people, visit requests and messages. Built. In the Supabase SQL editor, after step 1, run `supabase/migrations/20261230180000_admin_area.sql` once, then `supabase/tests/admin_area.sql`, which must say ALL PASS and keeps nothing.
 5. Check, then save the four parts.
 
 ## Look
 - **Mood:** clean and professional. White space, big headings and large photos do the work. The only decoration is the big "Skylark" behind the students on Home.
 - **Home** follows `design/home-preview.html`, approved by the user. Its sections use the full width of the screen.
 - **Other pages** match Home: the same side margins, big headings, colours and movement. Each starts with a very big heading and a short sentence at the lower right. About, Academics and Admissions also have a wide photo under the heading. The header and footer keep their normal width.
-- **Gallery** is an uneven grid of the nine photos in rows. The rows, sizes and crops are listed in `src/app/gallery/page.js`. The cutout of the students is never shown there.
+- **Gallery** is an uneven grid of the nine photos in rows. The rows, sizes and crops are listed in `src/app/(site)/gallery/page.js`. The cutout of the students is never shown there.
 - **Colours:** white and royal blue, with a very pale blue behind some sections. Main buttons are royal blue. Red only for form errors.
 - **Fonts:** Bricolage Grotesque for headings, Public Sans for text. Source Serif 4 only for the logo words "Skylark College" in the header and footer.
 - **Design files:** `design/home-preview.html` is the approved Home page. `design/opengraph.html` is the link preview picture. `design/photo-sources.md` lists where each photo came from. The other files in `design` show older designs. `design/old-cloth-look.tgz` holds the whole adire cloth version.
@@ -109,17 +109,17 @@ Each step is one prompt. Check it before starting the next.
 | Book a visit | Ask for a date | 1 |
 | Log in, Sign up, Confirm email, Get a new link, Forgot password, Reset password | One page each | 2 |
 | Waiting for approval | Tell a new user what happens next | 2 |
-| Admin | Requests, messages, people, classes, subjects | 2 |
+| Admin | Requests, messages and people. Classes and subjects come in milestone 3 | 2 |
 | Student portal | Grades, subjects, timetable, notes, announcements | 3 |
 | Teacher portal | Enter grades, upload notes, post announcements | 3 |
 
 ## Data
 | Table | Holds | Who can see and change it |
 |---|---|---|
-| `visit_requests` | name, phone, email, date, class of interest, note, status | Saved by our server only. Admin reads and updates |
-| `contact_messages` | name, email, message, handled or not | Saved by our server only. Admin reads and updates |
+| `visit_requests` | name, phone, email, date, class of interest, note, status | Saved by our server only. Admin reads, changes the status, and deletes |
+| `contact_messages` | name, email, message, handled or not | Saved by our server only. Admin reads, changes the handled mark, and deletes |
 | `form_sends` | keyed hash of the sender's address, time. Rows older than an hour are deleted at the next send | Our server only |
-| `profiles` | name, role, class, created date. Role is empty until approved. Only a student has a class, and must have one | Each person reads their own. Admin reads all, and sets role and class. Nobody changes names yet. Milestone 3: teachers read students in their classes |
+| `profiles` | name, role, class, created date. Role is empty until approved. Only a student has a class, and must have one | Each person reads their own. Admin reads all, and sets name, role and class. Emails stay in `auth.users`: only an admin gets them, through the function `people()`. Milestone 3: teachers read students in their classes |
 | `classes` | names, in order | Approved people read. Nobody changes them yet. Later: admin |
 | `subjects` (milestone 3) | names | Approved people read. Admin changes |
 | `teaching` | which teacher teaches which subject in which class | That teacher and admin read. Admin changes |
@@ -138,11 +138,11 @@ Each step is one prompt. Check it before starting the next.
 | Item | Add | Edit | Hide | Delete |
 |---|---|---|---|---|
 | Visit requests, messages | no | status only | no | yes |
-| People | no, they sign up | role, class | remove access | no |
+| People | no, they sign up | name, role, class | remove access | only while waiting |
 | Classes, subjects, teaching, timetable | yes | yes | no | only if nothing uses it |
 | Announcements | yes | yes | yes | yes |
 
-In milestone 1 there is no admin page yet: requests arrive by email and can be seen in the Supabase dashboard.
+Every new request and message also arrives by email.
 
 ## Emails
 - To the school: new visit request, new contact message. The visitor sees a confirmation on the page, not by email.
@@ -151,14 +151,47 @@ In milestone 1 there is no admin page yet: requests arrive by email and can be s
 
 ## Login rules
 - The logic is in `src/lib/auth` and `src/lib/forms/account.js`. The pages only show it.
-- Every private page starts with `requirePerson("/portal")`, or `/admin` or `/waiting`. It asks Supabase who the person is and reads their role. `src/proxy.js` only renews the login and protects nothing.
+- Every private page starts with `requirePerson("/portal")`, or `/admin` or `/waiting`. It asks Supabase who the person is and reads their role. `src/proxy.js` renews the login and sends anyone who is not logged in to Log in, before the page starts. It does not check roles.
 - After login: no role goes to `/waiting`, student and teacher to `/portal`, admin to `/admin`. The server picks the page from this fixed list, never from the web address.
 - Emailed links open a page. Only its button uses the link up.
 - Sign-up, new link and forgot password answer before asking Supabase, so neither the words nor the speed show whether an email has an account. If an email fails to send, only the server log says so.
 - Limits are 20 an hour from one address, counted apart for sign-up, new link, forgot password and login. Login also counts each email apart, because a whole school can share one address.
 - A password reset logs out every device, also the one used for the reset.
 
+## Admin area
+- **Three layers:** `src/app/api/admin` only receives and answers, `src/server/admin` holds the logic, and the database rules are the last guard. The pages in `src/app/admin` call the routes with axios.
+- **One check for all:** every private route is made with `privateRoute(["admin"], action)` from `src/lib/auth/privateRoute.js`. It checks the login, the role and that the request came from our site. A test fails if an admin route or page skips its check. The portal can use it with `["student", "teacher"]`.
+- **Whose session:** the admin's own, so the database rules also apply. The secret key is used only to delete a waiting account, after checking both people again.
+- **Input:** checked by `src/lib/forms/admin.js`, in the browser and again on the server.
+- **Answers:** 200 done, 400 unreadable, 401 not logged in, 403 not allowed, 404 not there, 405 wrong method, 409 changed by someone else or against a rule, 422 wrong input, 500 our fault. Every failure from our code is `{ message }`, plus `{ errors }` by field when the input is wrong. Nothing private is kept in a cache.
+- **Two admins at once:** a change is saved only if the person still has the role the admin saw.
+- **Approval email:** `src/server/admin/approvedEmail.js`, sent from our Gmail account, not by Supabase. It looks like the files in `supabase/email-templates`, so change them together.
+
+## Routes
+| Address | Method | Who | What it does |
+|---|---|---|---|
+| `/api/admin/overview` | GET | Admin | Counts people waiting, new visit requests and unread messages |
+| `/api/admin/people` | GET | Admin | Lists people with a confirmed email. `tab` (waiting, student, teacher, admin), `search`, `page` |
+| `/api/admin/people/[id]` | PATCH | Admin | Approves, edits name, role and class, or removes access. Emails a person who is approved |
+| `/api/admin/people/[id]` | DELETE | Admin | Deletes an account that is still waiting |
+| `/api/admin/visits` | GET | Admin | Lists visit requests, newest first. `status`, `page` |
+| `/api/admin/visits/[id]` | PATCH | Admin | Changes the status |
+| `/api/admin/visits/[id]` | DELETE | Admin | Deletes the request |
+| `/api/admin/messages` | GET | Admin | Lists messages, newest first. `show` (all, unread, handled), `page` |
+| `/api/admin/messages/[id]` | PATCH | Admin | Marks as handled or unread |
+| `/api/admin/messages/[id]` | DELETE | Admin | Deletes the message |
+| `/api/auth/sign-up` | POST | Everyone | Makes an account and emails a link |
+| `/api/auth/confirm` | POST | Everyone with the emailed link | Confirms the email and logs in |
+| `/api/auth/new-link` | POST | Everyone | Emails a new confirmation link |
+| `/api/auth/login` | POST | Everyone | Logs in |
+| `/api/auth/logout` | POST | Everyone | Logs out this device |
+| `/api/auth/forgot-password` | POST | Everyone | Emails a password reset link |
+| `/api/auth/reset-password` | POST | Everyone with the emailed link | Saves a new password |
+| `/api/contact` | POST | Everyone | Saves a message and emails the school |
+| `/api/visit` | POST | Everyone | Saves a visit request and emails the school |
+
 ## Changes
+- 2026-12-30: admin area. All pages except admin moved into the folder `src/app/(site)`, so admin can have its own menu instead of the header and footer. Web addresses are the same. `src/proxy.js` now also sends visitors to Log in. The check "nobody can change a name" moved from the first SQL test to the new one, because admins can now. No new packages.
 - 2026-12-30: login pages. Adds one package, `@supabase/ssr`, and one page that was not planned, Get a new link. The first half of `handleForm.js` moved to `readForm.js` so the login forms can use it. All forms now also refuse anything sent from another website. Copy both files to the `visitor-forms` part in step 5.
 - 2026-12-30: roles are kept in `profiles`, not in a separate `admins` table as in the `admin-access` part. `is_admin()` works the same way. The server's secret key cannot read `profiles` or `classes`, because nothing needs it yet.
 - 2026-12-29: all other pages restyled to match Home. Asked for by the user. Wording and forms work as before. One photo list, four new AI-made photos, a new link preview picture, and the Unsplash photos are gone. No new packages.

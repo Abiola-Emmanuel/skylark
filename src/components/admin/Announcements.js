@@ -12,7 +12,7 @@ import Problem from "./Problem";
 import Table from "./Table";
 import Title from "./Title";
 
-function HideButton({ announcement: { id, title, hidden }, onSaved }) {
+export function HideButton({ announcement: { id, title, hidden }, onSaved }) {
   const { save, saving, message } = useSave();
   const text = hidden ? "Show" : "Hide";
 
@@ -27,6 +27,40 @@ function HideButton({ announcement: { id, title, hidden }, onSaved }) {
         {text}
       </Button>
       <Problem>{message}</Problem>
+    </>
+  );
+}
+
+// The form's fields. children are the options for who it is for.
+export function AnnouncementFields({ announcement, errors, children }) {
+  return (
+    <>
+      <Field
+        label="Title"
+        name="title"
+        defaultValue={announcement?.title}
+        required
+        autoComplete="off"
+        error={errors.title}
+      />
+      <Field
+        as="textarea"
+        label="Text"
+        name="body"
+        rows={6}
+        defaultValue={announcement?.body}
+        required
+        error={errors.body}
+      />
+      <Field
+        as="select"
+        label="Who is it for?"
+        name="class_id"
+        defaultValue={announcement?.class_id ?? ""}
+        error={errors.class_id}
+      >
+        {children}
+      </Field>
     </>
   );
 }
@@ -114,39 +148,14 @@ export default function Announcements({ title }) {
           onDone={(values) => done(announcement ? "Saved." : `"${values.title}" is posted.`)}
         >
           {(errors) => (
-            <>
-              <Field
-                label="Title"
-                name="title"
-                defaultValue={announcement?.title}
-                required
-                autoComplete="off"
-                error={errors.title}
-              />
-              <Field
-                as="textarea"
-                label="Text"
-                name="body"
-                rows={6}
-                defaultValue={announcement?.body}
-                required
-                error={errors.body}
-              />
-              <Field
-                as="select"
-                label="Who is it for?"
-                name="class_id"
-                defaultValue={announcement?.class_id ?? ""}
-                error={errors.class_id}
-              >
-                <option value="">Everyone</option>
-                {choices.data.classes.map(({ id, name }) => (
-                  <option key={id} value={id}>
-                    {name}
-                  </option>
-                ))}
-              </Field>
-            </>
+            <AnnouncementFields announcement={announcement} errors={errors}>
+              <option value="">Everyone</option>
+              {choices.data.classes.map(({ id, name }) => (
+                <option key={id} value={id}>
+                  {name}
+                </option>
+              ))}
+            </AnnouncementFields>
           )}
         </FormDialog>
       )}

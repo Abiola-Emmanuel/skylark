@@ -9,6 +9,12 @@ export const fullDate = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
 });
 
+// The day and the hour at the school now.
+export const lagosNow = () => ({
+  day: new Intl.DateTimeFormat("en-GB", { weekday: "long", timeZone: "Africa/Lagos" }).format(),
+  hour: Number(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone: "Africa/Lagos" }).format()),
+});
+
 // When something arrived, in the school's own time.
 export const lagosTime = new Intl.DateTimeFormat("en-GB", {
   dateStyle: "medium",

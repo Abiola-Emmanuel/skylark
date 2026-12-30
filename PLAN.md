@@ -1,6 +1,6 @@
 # School website
 
-**Current phase:** 4, Foundation. Plan and royal blue design approved 2026-12-29. Milestone 1: steps 1 to 5 are done and checked. The site is live at https://skylark-delta.vercel.app, and `main` is the live branch. Step 5, the contact and visit forms, is live and tested. Step 6 is built and waiting for the user's check. Milestone 2: the database step is written and tested on a local database. The user has not confirmed running it on Supabase yet. The login pages (step 2) are built and tested against a pretend Supabase. Waiting for the user to change the Supabase settings and test with a real email. The admin area (step 4) is built and tested the same way. Waiting for the user to run its SQL and test it. Milestone 3, step 1: the portal database and the admin pages that set it up are built, and tested on a local database with a pretend Supabase. File storage could only be tested by its rules, not with a real upload. Waiting for the user to run its SQL and test it.
+**Current phase:** 4, Foundation. Plan and royal blue design approved 2026-12-29. Milestone 1: steps 1 to 5 are done and checked. The site is live at https://skylark-delta.vercel.app, and `main` is the live branch. Step 5, the contact and visit forms, is live and tested. Step 6 is built and waiting for the user's check. Milestone 2: the database step is written and tested on a local database. The user has not confirmed running it on Supabase yet. The login pages (step 2) are built and tested against a pretend Supabase. Waiting for the user to change the Supabase settings and test with a real email. The admin area (step 4) is built and tested the same way. Waiting for the user to run its SQL and test it. Milestone 3, step 1: the portal database and the admin pages that set it up are built, and tested on a local database with a pretend Supabase. File storage could only be tested by its rules, not with a real upload. Milestone 3, steps 2 and 3: the teacher and student portals are built, and tested the same way, now also with a pretend file storage. Waiting for the user to run the SQL and test it with real files.
 
 ## Goal
 1. Finish with a set of copy-and-paste feature folders ("parts") that make the next client gig faster.
@@ -50,7 +50,10 @@ A part is saved only after it works in the school site.
 - A new account can see nothing but its own profile until the admin approves it. Nobody can choose their own role or class: anything the browser sends except the name is ignored.
 - Losing a role or a teaching job ends access at once, because the database reads both again for every request.
 - A grade belongs to the class where it was earned, also after the student moves. A subject, class or person that has grades cannot be deleted.
+- Teachers change grades only of the school year and term in the school settings. Older grades are read only. To correct one, an admin sets the term back for a short time. The database enforces it.
+- Grades are saved all together or not at all. If another tab changed one of them first, nothing is saved and the teacher sees both numbers.
 - A note's file opens only for someone who can read the note. Both use the same rule.
+- A file becomes a note only after our server looked at what it really is. This is not a virus check.
 - The school always keeps an admin. An admin cannot remove their own admin role, and the database refuses to remove the last one.
 
 ## Not in this version
@@ -83,8 +86,8 @@ Each step is one prompt. Check it before starting the next.
 
 ### Milestone 3 steps
 1. Database, and the admin pages Subjects, Teaching, Timetable, Announcements and School settings. Built. In the Supabase SQL editor, after milestone 2, run `supabase/migrations/20261231090000_portal.sql` once, then `supabase/tests/portal.sql`, which must say ALL PASS and keeps nothing.
-2. Teacher pages: enter and publish grades, upload notes, post announcements. Upload each file first, as `class_id/subject_id/random-uuid.pdf` in the bucket `notes`, then add the row in `notes`. To delete, remove the row first, then the file. Check on the server what the file really is, because storage only looks at the type the browser claims.
-3. Student pages: grades, subjects, timetable, notes, announcements. Links to files must live for a minute at most, because a link keeps working after someone loses access.
+2. Teacher pages: grades, notes, announcements, timetable. Built. In the Supabase SQL editor, after step 1, run `supabase/migrations/20261231150000_grades_by_term.sql` once, then `supabase/tests/grades_by_term.sql` and `supabase/tests/portal.sql`. Both must say ALL PASS and keep nothing.
+3. Student pages: home, grades, subjects, timetable, notes, announcements. Built, with the same SQL.
 4. Check, then save `file-upload` and `announcements`.
 
 ## Look
@@ -133,7 +136,7 @@ Each step is one prompt. Check it before starting the next.
 | `subjects` | names | Students read those of their class and of their own published grades. Teachers read those they teach. Admin reads all and changes |
 | `teaching` | class, subject, teacher. One teacher for each subject in each class | That teacher and admin read. Admin changes |
 | `school_settings` | one row: school year and term now | Teachers and admin read. Admin changes |
-| `grades` | student, subject, class where it was earned, school year, term, test score (0 to 40), exam score (0 to 60), total (worked out), published or draft | Student reads own published ones. That class and subject's teacher reads and changes all, and deletes drafts. Admin reads |
+| `grades` | student, subject, class where it was earned, school year, term, test score (0 to 40), exam score (0 to 60), total (worked out), published or draft | Student reads own published ones. That class and subject's teacher reads all, and changes and deletes drafts only in the term now. Admin reads |
 | `timetable` | class, day (Monday to Friday), period (1 to 8), subject, and its teacher (copied from `teaching` by the database) | Students of that class read. Teachers read their own lessons. Admin reads all and changes |
 | `notes` | class, subject, title, address of the file | Students in that class read. Their subject teacher adds, renames and deletes. Admin has no access |
 | `announcements` | title, text, class (empty means everyone), hidden or not, writer | Approved people it is meant for read, unless hidden. Teachers post to classes they teach and change their own. Admin does everything |
@@ -182,6 +185,19 @@ Every new request and message also arrives by email.
 - **New lists:** `useDone` and `FormDialog` in `src/components/admin` do the dialogs and the message after a change.
 - **Approval email:** `src/server/admin/approvedEmail.js`, sent from our Gmail account, not by Supabase. It looks like the files in `supabase/email-templates`, so change them together.
 
+## Portal
+- **Same three layers as the admin area:** `src/app/api/portal`, `src/server/portal`, then the database rules. The pages are in `src/app/portal`, with the menu of the admin area. Shared pieces (buttons, dialogs, lists, `useLoad`, `useSave`) stay in `src/components/admin` and `src/lib/admin`. They call the routes of the area the page is in.
+- **Input:** checked by `src/lib/forms/portal.js`, in the browser and again on the server.
+- **Saving grades:** the database function `save_grades()` gets the new scores and the scores the teacher saw. It refuses everything if one of them is different by now. Sending the same thing twice is fine.
+- **Publishing** covers every complete grade of the class. Grades with a missing score stay drafts, and the question names those students. A change to a published grade shows to the student at once, and the page says so.
+- **Unsaved grades:** the page asks before a link, Back, reload or closing loses them. They also stay when saving fails or the login has ended.
+- **Uploading a note:** 1. our server checks the request and asks storage for a link to send one file. 2. The browser sends the file straight to storage. 3. Our server reads the file, checks what it is, and makes the note, or removes the file. Supabase lets the link of step 1 live two hours, and this cannot be shorter. It is good for one file at one address and cannot replace a file.
+- **Forgotten files,** for example when the page was closed before step 3, are removed at the next upload for the same class and subject, once they are an hour old. Until then they are private.
+- **Opening a note:** a new link each time, which lives one minute.
+- **Letters:** WAEC scale in `src/lib/portal.js`: A1 from 75, B2 70, B3 65, C4 60, C5 55, C6 50, D7 45, E8 40, F9 below.
+- **Period times** are samples in `src/content/schoolDay.js`: eight periods of 50 minutes from 8:00 to 15:00, with a break from 11:20 to 11:40.
+- **Look:** as the admin area, with a big blue greeting, large numbers and pale blue cards. Phones first. Nothing moves on scroll.
+
 ## Routes
 | Address | Method | Who | What it does |
 |---|---|---|---|
@@ -205,6 +221,18 @@ Every new request and message also arrives by email.
 | `/api/admin/messages` | GET | Admin | Lists messages, newest first. `show` (all, unread, handled), `page` |
 | `/api/admin/messages/[id]` | PATCH | Admin | Marks as handled or unread |
 | `/api/admin/messages/[id]` | DELETE | Admin | Deletes the message |
+| `/api/portal/home` | GET | Student, teacher | Today's lessons. Students also get the newest announcements and notes, teachers their classes with the number of missing, draft and published grades |
+| `/api/portal/timetable` | GET | Student, teacher | The week of the student's class, or the teacher's own lessons |
+| `/api/portal/teaching` | GET | Teacher | The classes and subjects they teach |
+| `/api/portal/subjects` | GET | Student | The subjects of their class now |
+| `/api/portal/my-grades` | GET | Student | Their own published grades, and the term now |
+| `/api/portal/class-grades` | GET, PATCH | Teacher | Reads all grades of a class (`class_id`, `subject_id`, `school_year`, `term`), or saves, publishes and unpublishes many |
+| `/api/portal/announcements` | GET, POST | Student, teacher. POST: teacher | Lists announcements, newest first (`page`), or posts one to a class they teach |
+| `/api/portal/announcements/[id]` | PATCH, DELETE | Teacher | Edits, hides, shows or deletes their own |
+| `/api/portal/notes` | GET, POST | Student, teacher. POST: teacher | Lists notes, newest first (`subject_id`, `page`), or checks an uploaded file and makes the note |
+| `/api/portal/notes/upload` | POST | Teacher | Gives a link to send one file to storage |
+| `/api/portal/notes/[id]` | PATCH, DELETE | Teacher | Renames, or deletes the note and its file |
+| `/api/portal/notes/[id]/file` | GET | Student, teacher | Gives a link that opens the file for one minute |
 | `/api/auth/sign-up` | POST | Everyone | Makes an account and emails a link |
 | `/api/auth/confirm` | POST | Everyone with the emailed link | Confirms the email and logs in |
 | `/api/auth/new-link` | POST | Everyone | Emails a new confirmation link |
@@ -216,6 +244,7 @@ Every new request and message also arrives by email.
 | `/api/visit` | POST | Everyone | Saves a visit request and emails the school |
 
 ## Changes
+- 2026-12-30: teacher and student portals. One small migration: the rule about the term, `save_grades()`, `grade_counts()`, and two functions that tell a student the term now and the subjects of their class. `/portal` moved out of `src/app/(site)`, so it has its own menu. The old SQL test `portal.sql` now sets the term for itself, because the new rule depends on it. No new packages.
 - 2026-12-30: portal database and its admin pages. Different from the first plan: the timetable uses periods 1 to 8 instead of times, students no longer see every subject, and a grade keeps its class. An account that has grades or is still in Teaching cannot be deleted. No new packages.
 - 2026-12-30: admin area. All pages except admin moved into the folder `src/app/(site)`, so admin can have its own menu instead of the header and footer. Web addresses are the same. `src/proxy.js` now also sends visitors to Log in. The check "nobody can change a name" moved from the first SQL test to the new one, because admins can now. No new packages.
 - 2026-12-30: login pages. Adds one package, `@supabase/ssr`, and one page that was not planned, Get a new link. The first half of `handleForm.js` moved to `readForm.js` so the login forms can use it. All forms now also refuse anything sent from another website. Copy both files to the `visitor-forms` part in step 5.

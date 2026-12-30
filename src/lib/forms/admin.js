@@ -8,9 +8,9 @@ export const peopleTabs = ["waiting", ...roles];
 export const visitStatuses = ["new", "confirmed", "completed", "cancelled"];
 export const messageTabs = ["unread", "handled", "all"];
 
-const oneOf = (allowed, value, error) => (allowed.includes(value) ? { value } : { error });
+export const oneOf = (allowed, value, error) => (allowed.includes(value) ? { value } : { error });
 
-const checkPage = (typed = "1") =>
+export const checkPage = (typed = "1") =>
   /^[1-9]\d{0,5}$/.test(typed)
     ? { value: Number(typed) }
     : { error: "This page number does not exist." };
@@ -43,11 +43,11 @@ function checkNumber(typed, max, error) {
 }
 
 // smallint ends at 32767.
-const checkClass = (typed) => checkNumber(typed, 32767, "Choose a class.");
-const checkSubjectId = (typed) => checkNumber(typed, Number.MAX_SAFE_INTEGER, "Choose a subject.");
+export const checkClass = (typed) => checkNumber(typed, 32767, "Choose a class.");
+export const checkSubjectId = (typed) => checkNumber(typed, Number.MAX_SAFE_INTEGER, "Choose a subject.");
 
 // One line of up to 100 characters. missing is what to say when it is empty.
-function checkLine(typed, missing) {
+export function checkLine(typed, missing) {
   const line = checkName(typed);
   return line.value ? line : { ...line, error: missing };
 }
@@ -79,10 +79,11 @@ export const checkSubject = ({ name }) => collect({ name: checkLine(name, "Enter
 export const checkTeachingList = ({ class_id = firstClass, page }) =>
   collect({ class_id: checkClass(class_id), page: checkPage(page) });
 
+export const isPersonId = (typed) =>
+  /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(typed);
+
 const checkTeacherId = (typed) =>
-  /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(typed)
-    ? { value: typed }
-    : { error: "Choose a teacher." };
+  isPersonId(typed) ? { value: typed } : { error: "Choose a teacher." };
 
 export const checkTeacher = ({ teacher_id }) => collect({ teacher_id: checkTeacherId(teacher_id) });
 

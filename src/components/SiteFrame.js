@@ -1,7 +1,7 @@
 import Footer from "./Footer";
 import Header from "./Header";
 
-// Around every page except the admin area, which has its own menu.
+// Around every page except the admin area and the portal, which have their own menu.
 export default function SiteFrame({ children }) {
   return (
     <>

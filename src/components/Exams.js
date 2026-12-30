@@ -11,24 +11,23 @@ const exams = [
 
 export default function Exams() {
   return (
-    <section id="exams">
-      <div className="page-width section-space grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
-        <h2 className="font-heading text-title">
-          National examinations
-        </h2>
-        <ul className="border-b border-rule">
-          {exams.map(({ title, text }) => (
-            <li key={title} className="border-t border-rule py-6">
-              <h3 className="font-heading text-subtitle">
-                {title}
-              </h3>
-              <p className="mt-1 max-w-xl text-lg text-ink-soft">
-                {text}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </div>
+    <section
+      id="exams"
+      className="wide-section grid gap-x-[6vw] gap-y-10 text-lg min-[900px]:grid-cols-2"
+    >
+      <h2 className="headline text-[clamp(2.5rem,6vw,5.5rem)]">
+        National examinations
+      </h2>
+      <ul className="border-b border-rule">
+        {exams.map(({ title, text }) => (
+          <li key={title} className="border-t border-rule py-8">
+            <h3 className="headline mb-3 text-[clamp(2rem,3vw,2.75rem)]">
+              {title}
+            </h3>
+            <p className="max-w-[34em]">{text}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

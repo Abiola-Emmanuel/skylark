@@ -1,6 +1,6 @@
 import Image from "next/image";
 import ButtonLink from "@/components/ButtonLink";
-import { homePhotos } from "@/content/photos";
+import { photos } from "@/content/photos";
 
 export default function VisitPanel() {
   return (
@@ -10,8 +10,8 @@ export default function VisitPanel() {
     >
       <div className="relative min-h-[max(min(38.75rem,90vw),33.33vw)] overflow-clip">
         <Image
-          {...homePhotos.classroom}
-          alt={homePhotos.classroom.alt}
+          {...photos.classroom}
+          alt={photos.classroom.alt}
           fill
           sizes="(max-width: 800px) 135vw, (max-width: 1860px) 930px, 50vw"
           className="object-cover object-[66%_50%]"

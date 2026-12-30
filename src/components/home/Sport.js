@@ -1,13 +1,13 @@
 import Image from "next/image";
-import { homePhotos } from "@/content/photos";
+import { photos } from "@/content/photos";
 
 export default function Sport() {
   return (
     <section aria-label="Sport" className="sport">
       <div className="sport-pin relative h-[120vw] overflow-clip min-[700px]:h-[min(66.67vw,calc(100svh-var(--header)))]">
         <Image
-          {...homePhotos.basketball}
-          alt={homePhotos.basketball.alt}
+          {...photos.basketball}
+          alt={photos.basketball.alt}
           fill
           sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"
           className="sport-photo object-cover object-[46%_40%]"

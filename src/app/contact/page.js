@@ -11,22 +11,20 @@ export default function Contact() {
   return (
     <>
       <PageHeader {...metadata} />
-      <div className="page-width grid section-space gap-14 lg:grid-cols-[2fr_1fr] lg:gap-20">
-        <section>
-          <h2 className="font-heading text-title">
+      <div className="grid border-t border-rule min-[900px]:grid-cols-[3fr_2fr]">
+        <section className="wide-section">
+          <h2 className="headline mb-10 text-[clamp(2.5rem,5.4vw,5rem)]">
             Send a message
           </h2>
-          <div className="mt-8">
-            <ContactForm />
-          </div>
+          <ContactForm />
         </section>
-        <section>
-          <h2 className="font-heading text-title">
+        <section className="bg-brand px-[clamp(1.25rem,4vw,4rem)] py-[clamp(5rem,8vw,7.5rem)] text-white">
+          <h2 className="headline mb-10 text-[clamp(2.5rem,5.4vw,5rem)]">
             School details
           </h2>
           <SchoolDetails
-            className="mt-8 grid gap-3 border-t border-rule pt-6 text-lg"
-            linkClassName="text-link text-brand"
+            className="grid gap-5 text-subtitle font-semibold"
+            linkClassName="text-link"
           />
         </section>
       </div>

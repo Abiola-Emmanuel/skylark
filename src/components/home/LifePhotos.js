@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { homePhotos } from "@/content/photos";
+import { photos } from "@/content/photos";
 
 export default function LifePhotos() {
   return (
@@ -11,8 +11,8 @@ export default function LifePhotos() {
       <figure className="max-[700px]:mr-5">
         <div className="photo-frame relative aspect-square overflow-clip">
           <Image
-            {...homePhotos.library}
-            alt={homePhotos.library.alt}
+            {...photos.library}
+            alt={photos.library.alt}
             fill
             sizes="(max-width: 700px) 150vw, 87vw"
             className="uncover object-cover object-[78%_50%]"
@@ -25,8 +25,8 @@ export default function LifePhotos() {
       <figure className="max-[700px]:ml-[25%] min-[700px]:col-start-3 min-[700px]:mb-30">
         <div className="photo-frame relative aspect-4/5 overflow-clip">
           <Image
-            {...homePhotos.art}
-            alt={homePhotos.art.alt}
+            {...photos.art}
+            alt={photos.art.alt}
             fill
             sizes="(max-width: 700px) 141vw, 62vw"
             className="uncover-back object-cover object-[68%_50%]"

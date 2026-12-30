@@ -13,18 +13,11 @@ const steps = [
   },
 ];
 
-// wide: the big full-width version on Home. Other pages keep their normal width.
-export default function HowToJoin({ wide }) {
+export default function HowToJoin() {
   return (
     <section id="how-to-join" className="bg-brand-pale text-lg">
-      <div className={wide ? "wide-section" : "page-width section-space"}>
-        <h2
-          className={
-            wide
-              ? "headline text-[clamp(2.5rem,6vw,5.5rem)]"
-              : "font-heading text-title"
-          }
-        >
+      <div className="wide-section">
+        <h2 className="headline text-[clamp(2.5rem,6vw,5.5rem)]">
           How to join us
         </h2>
         {/* The line behind the numbers is ::before. It goes down on phones, across on big screens. */}

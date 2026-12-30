@@ -1,19 +1,10 @@
 import { questions } from "@/content/questions";
 
-// wide: the big full-width version on Home. Other pages keep their normal width.
-export default function Questions({ wide }) {
+export default function Questions() {
   return (
-    <section id="questions" className={wide ? "" : "border-t border-rule"}>
-      <div
-        className={`grid gap-x-[6vw] gap-y-10 min-[900px]:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] ${wide ? "wide-section" : "page-width section-space"}`}
-      >
-        <h2
-          className={
-            wide
-              ? "headline text-[clamp(2.5rem,5.4vw,5rem)]"
-              : "font-heading text-title"
-          }
-        >
+    <section id="questions">
+      <div className="wide-section grid gap-x-[6vw] gap-y-10 min-[900px]:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
+        <h2 className="headline text-[clamp(2.5rem,5.4vw,5rem)]">
           Questions parents ask
         </h2>
         <div className="border-t border-rule">

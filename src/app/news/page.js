@@ -1,7 +1,7 @@
 import PageHeader from "@/components/PageHeader";
 import VisitBanner from "@/components/VisitBanner";
 import { news } from "@/content/news";
-import { fullDate } from "@/lib/dates";
+import { monthYear } from "@/lib/dates";
 
 export const metadata = {
   title: "News",
@@ -12,24 +12,29 @@ export default function NewsPage() {
   return (
     <>
       <PageHeader {...metadata} />
-      <section aria-label="News and events" className="page-width py-8 lg:py-12">
+      <section
+        aria-label="News and events"
+        className="px-side pb-[clamp(3rem,6vw,5.5rem)] text-lg"
+      >
         <ul>
           {news.map(({ date, title, text }) => (
             <li
               key={title}
-              className="grid gap-x-12 gap-y-2 border-rule py-8 not-first:border-t md:grid-cols-[1fr_3fr] lg:py-10"
+              className="grid gap-x-[6vw] gap-y-8 border-t border-rule py-[clamp(2.5rem,5vw,4.5rem)] min-[700px]:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]"
             >
-              <time
-                dateTime={date}
-                className="pt-1 text-lg font-medium text-brand"
-              >
-                {fullDate.format(new Date(date))}
+              <time dateTime={date}>
+                <span className="block font-heading text-[clamp(8rem,19vw,19rem)] leading-[0.8] font-bold tracking-[-0.05em] text-brand">
+                  {new Date(date).getUTCDate()}
+                </span>{" "}
+                <span className="mt-6 block text-subtitle font-bold">
+                  {monthYear.format(new Date(date))}
+                </span>
               </time>
               <div>
-                <h2 className="font-heading text-[1.75rem] leading-tight">
+                <h2 className="headline mb-5 text-[clamp(2.5rem,6vw,5.5rem)]">
                   {title}
                 </h2>
-                <p className="mt-2 text-lg text-ink-soft">{text}</p>
+                <p>{text}</p>
               </div>
             </li>
           ))}

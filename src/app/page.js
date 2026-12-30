@@ -17,8 +17,8 @@ export default function Home() {
       <Subjects />
       <Sport />
       <ThisTerm />
-      <HowToJoin wide />
-      <Questions wide />
+      <HowToJoin />
+      <Questions />
       <VisitPanel />
     </>
   );

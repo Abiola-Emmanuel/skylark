@@ -3,6 +3,7 @@ import Values from "@/components/Values";
 import VisitBanner from "@/components/VisitBanner";
 import Welcome from "@/components/Welcome";
 import WhyChoose from "@/components/WhyChoose";
+import { photos } from "@/content/photos";
 
 export const metadata = {
   title: "About",
@@ -13,8 +14,12 @@ export const metadata = {
 export default function About() {
   return (
     <>
-      <PageHeader {...metadata} />
-      <Welcome title="Who we are" />
+      <PageHeader
+        {...metadata}
+        photo={photos.assembly}
+        crop="object-[50%_60%]"
+      />
+      <Welcome />
       <Values />
       <WhyChoose />
       <VisitBanner />

@@ -1,6 +1,4 @@
 import { Bricolage_Grotesque, Public_Sans, Source_Serif_4 } from "next/font/google";
-import Footer from "@/components/Footer";
-import Header from "@/components/Header";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -44,11 +42,7 @@ export default function RootLayout({ children }) {
         >
           Skip to main content
         </a>
-        <Header />
-        <main id="main" tabIndex={-1} className="flex-1 outline-none">
-          {children}
-        </main>
-        <Footer />
+        {children}
       </body>
     </html>
   );

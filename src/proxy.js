@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { cookieClient } from "@/lib/auth/supabase";
 
-// Renews the login before pages that read it. It does not protect them: each page checks for itself.
+// Renews the login before pages that read it, and sends visitors who are not logged in to Log in.
+// It does not know anyone's role: each page and each private API route checks that for itself.
 export async function proxy(request) {
   let response = NextResponse.next({ request });
 
@@ -17,8 +18,10 @@ export async function proxy(request) {
       Object.entries(headers).forEach(([key, value]) => response.headers.set(key, value));
     },
   });
-  await supabase.auth.getClaims();
+  const { data } = await supabase.auth.getClaims();
 
+  if (!data?.claims && request.nextUrl.pathname !== "/login")
+    return NextResponse.redirect(new URL("/login", request.url));
   return response;
 }
 

@@ -9,6 +9,13 @@ export const fullDate = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
 });
 
+// When something arrived, in the school's own time.
+export const lagosTime = new Intl.DateTimeFormat("en-GB", {
+  dateStyle: "medium",
+  timeStyle: "short",
+  timeZone: "Africa/Lagos",
+});
+
 export const monthYear = new Intl.DateTimeFormat("en-GB", {
   month: "long",
   year: "numeric",

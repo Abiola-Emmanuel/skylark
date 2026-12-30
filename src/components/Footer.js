@@ -9,6 +9,7 @@ const columns = [
       { href: "/academics", label: "Academics" },
       { href: "/gallery", label: "Gallery" },
       { href: "/news", label: "News" },
+      { href: "/login", label: "Log in" },
     ],
   },
   {

@@ -33,7 +33,9 @@ export function useForm({ url, check }) {
     sending.current = true;
     setStatus("sending");
     try {
-      await axios.post(url, input, { timeout: 30_000 });
+      const { data } = await axios.post(url, input, { timeout: 30_000 });
+      // A full page load, so the next page sees the new login. The button stays busy until then.
+      if (data.go) return window.location.replace(data.go);
       setStatus("sent");
     } catch (error) {
       const answer = error.response?.data;

@@ -25,7 +25,7 @@ export default function Header() {
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex gap-6 font-medium xl:gap-8">
+          <ul className="flex gap-4 font-medium xl:gap-8">
             {links.map(({ href, label }) => (
               <li key={href}>
                 <NavLink href={href} className="py-2">
@@ -37,6 +37,9 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-4">
+          <NavLink href="/login" className="hidden py-2 font-medium lg:block">
+            Log in
+          </NavLink>
           <ButtonLink
             href="/book-a-visit"
             variant="header"
@@ -44,7 +47,7 @@ export default function Header() {
           >
             Book a visit
           </ButtonLink>
-          <MobileMenu links={links} />
+          <MobileMenu links={[...links, { href: "/login", label: "Log in" }]} />
         </div>
       </div>
     </header>
